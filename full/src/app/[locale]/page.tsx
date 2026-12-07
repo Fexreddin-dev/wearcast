@@ -15,7 +15,7 @@ import { CART_ON } from "@/lib/store/mode";
 import { TodayWeather, TodayWeatherSkeleton } from "@/components/store/TodayWeather";
 
 // 6 Dec night: f1-04 and m3-10 left the showcase (face flaws), the owner's house models take their place
-const HERO = ["m2-09", "f2-02", "m1-01", "f2-07"]; // 7 Dec owner: m2-12, m2-06 hidden (collar fringe), m2-02 (colours clash) // 7 Dec: m2-05 hidden (shirt flaw)
+const HERO = ["m2-09", "f2-02", "f2-07"]; // 7 Dec owner: m1-01 hidden (face) // 7 Dec owner: m2-12, m2-06 hidden (collar fringe), m2-02 (colours clash) // 7 Dec: m2-05 hidden (shirt flaw)
 // the wide band shows a set with colour and pattern; the first one free of the showcase and the grid wins
 const FEAT_PICK = ["f2-14", "f1-15", "f2-01"]; // 7 Dec owner: f1-10 (knit dress) removed everywhere // 7 Dec: m2-13 hidden (model puffer and trousers differ from the set)
 const FEAT: Record<Locale, { k: string; go: string }> = {

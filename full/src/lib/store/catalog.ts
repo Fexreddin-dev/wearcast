@@ -23,7 +23,9 @@ export const HIDDEN_LOOKS = new Set(["f1-04", "f1-08", "f1-14", "m3-05", "m3-10"
   // same white fringe beside the collar as m2-12
   "m2-06",
   // 7 Dec owner: royal blue shirt with sand linen trousers, the two colours do not go together
-  "m2-02"]);
+  "m2-02",
+  // 7 Dec owner video: in the linen set the man's face is long and unlike his own face (the default and leather looks are right)
+  "m1-01"]);
 // 7 Dec owner: garments taken off the site everywhere (shop page, stylist, wardrobe); the files stay on disk
 export const HIDDEN_ITEMS = new Set(["d-woman-knitdress"]);
 const hidden = (id: string) => HIDDEN_LOOKS.has(id) || HIDDEN_MODELS.some((m) => id.startsWith(m + "-"));

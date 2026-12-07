@@ -84,6 +84,14 @@ export default function AvatarRoom({ t, locale, models, want }: { t: StoreDict; 
     if (last.current && last.current !== pic && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setUnder(last.current);
     last.current = pic;
   }, [pic, frame]);
+  // 7 Dec (owner video): the band only starts once the new picture is decoded, so the change happens under the band
+  // and nothing pops in after it has reached the feet
+  const [loaded, setLoaded] = useState<string | undefined>(undefined);
+  const picEl = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const el = picEl.current;
+    if (el?.complete && el.naturalWidth > 0) setLoaded(pic); // picture already in cache
+  }, [pic]);
 
   function pose() {
     if (!shown?.live || raf.current) return;
@@ -117,11 +125,11 @@ export default function AvatarRoom({ t, locale, models, want }: { t: StoreDict; 
   return (
     <div className="wc-room">
       <div className="wc-room-stage">
-        <button type="button" className="wc-room-model" onClick={pose} aria-label={shown?.live ? t.x.hero.pose : (my?.name || shown?.title || x.title)} disabled={!shown?.live}>
+        <button type="button" className={`wc-room-model${under && loaded !== pic ? " wait" : ""}`} onClick={pose} aria-label={shown?.live ? t.x.hero.pose : (my?.name || shown?.title || x.title)} disabled={!shown?.live}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {under && <img className="under" src={under} alt="" width={453} height={1400} aria-hidden="true" />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={pic} className={under ? "dress" : undefined} src={pic} alt={shown?.title ?? ""} fetchPriority="high" width={453} height={1400} onAnimationEnd={(e) => { if (e.animationName === "wc-room-dress") setUnder(undefined); }} />
+          <img key={pic} ref={picEl} onLoad={() => setLoaded(pic)} className={under ? "dress" : undefined} src={pic} alt={shown?.title ?? ""} fetchPriority="high" width={453} height={1400} onAnimationEnd={(e) => { if (e.animationName === "wc-room-dress") setUnder(undefined); }} />
           {under && <span key={`l${pic}`} className="wc-room-light" aria-hidden="true" />}
         </button>
         {my && <p className="wc-room-name">{my.name}{my.height ? ` · ${my.height} ${x.height.includes("sm") ? "sm" : "cm"}` : ""}</p>}

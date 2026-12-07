@@ -8,7 +8,7 @@ import type { Shop } from "@/lib/store/types";
 
 export const metadata: Metadata = { title: "404", robots: { index: false } };
 
-const PICKS = ["f2-02", "f2-14", "f2-07", "m2-09", "f1-01", "m1-01"]; // 7 Dec owner: m2-06 hidden
+const PICKS = ["f2-02", "f2-14", "f2-07", "m2-09", "f1-01"]; // 7 Dec owner: m1-01 hidden (face) // 7 Dec owner: m2-06 hidden
 
 /** Branded 404 inside the store layout (header and footer stay), in the language of the address, with six real looks. */
 export default function NotFound() {

@@ -318,7 +318,11 @@ main#main { min-height: calc(100svh - 64px); }
 .wc-room-model:disabled { cursor: default; }
 /* s29: dressing — the new look is drawn over the old one from head to toe under a thin warm band of light */
 .wc-room-model { position: relative; }
-.wc-room-model img.under { position: absolute; inset: 0; animation: none; }
+/* 7 Dec (owner video): the old look is wiped away above the band at the same pace, so it never shows through the new
+   picture's empty corners (no long hair on the man after the band has passed); while the new picture loads, all wait */
+.wc-room-model img.under { position: absolute; inset: 0; animation: wc-room-undress 1.05s cubic-bezier(.65,.05,.25,1) both; }
+@keyframes wc-room-undress { from { clip-path: polygon(-10% 0, 110% 0, 110% 100%, -10% 100%); } to { clip-path: polygon(-10% 100%, 110% 100%, 110% 100%, -10% 100%); } }
+.wc-room-model.wait img.under, .wc-room-model.wait img.dress, .wc-room-model.wait .wc-room-light { animation-play-state: paused; }
 .wc-room-model img.dress { position: relative; animation: wc-room-dress 1.05s cubic-bezier(.65,.05,.25,1) both; }
 @keyframes wc-room-dress { from { clip-path: polygon(-10% 0, 110% 0, 110% 0, -10% 0); } to { clip-path: polygon(-10% 0, 110% 0, 110% 100%, -10% 100%); } }
 .wc-room-light { position: absolute; left: -6%; right: -6%; top: 0; height: 2px; pointer-events: none; border-radius: 2px;

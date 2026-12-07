@@ -51,7 +51,9 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const themeScript = `(function(){try{var t=localStorage.getItem('wc-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();`;
+// 7 Dec: the host (Netlify) writes an HTML comment plus line breaks into <head>; React's hydration of <head> fails on them
+// (#418, the whole page re-rendered on the client). Those foreign nodes are taken out before hydration starts.
+const themeScript = `(function(){try{var t=localStorage.getItem('wc-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}try{var n=document.head.firstChild;while(n){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))n.parentNode.removeChild(n);n=x}}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
