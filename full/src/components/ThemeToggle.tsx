@@ -10,12 +10,15 @@ function subscribe(onChange: () => void) {
 
 const readTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
-export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: string }) {
+export default function ThemeToggle({ toLight, toDark, plain }: { toLight: string; toDark: string; plain?: boolean }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light");
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+    const root = document.documentElement;
+    root.classList.add("wc-theming");
+    root.setAttribute("data-theme", next);
+    window.setTimeout(() => root.classList.remove("wc-theming"), 600);
     try {
       localStorage.setItem("wc-theme", next);
     } catch {
@@ -26,7 +29,7 @@ export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDa
   const label = theme === "dark" ? toLight : toDark;
 
   return (
-    <button onClick={toggle} aria-label={label} title={label} className="btn btn-ghost !px-3">
+    <button onClick={toggle} aria-label={label} title={label} className={plain ? "wc-icon" : "btn btn-ghost !px-3"}>
       {theme === "dark" ? (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <circle cx="12" cy="12" r="4" />

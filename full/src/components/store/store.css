@@ -1,0 +1,829 @@
+/* s24 storefront. Calm cream paper, ink type, one serif voice. Same tokens in light and dark. */
+:root {
+  --paper: #f4f2ec;
+  --paper-2: #ebe7de;
+  --card: #fbfaf7;
+  --ink: #1c1c1e;
+  --ink-2: #55555a; /* 6.6:1 on paper */
+  --line: rgba(28, 28, 30, 0.12);
+  --accent: #7a5a2e; /* 6.3:1 with white */
+  --accent-contrast: #ffffff;
+  --scene: #e8e2d6;
+  --ok: #2f6b3f;
+  --warn: #8a5a12;
+  --radius: 22px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-theme="dark"] {
+  --paper: #141416;
+  --paper-2: #1c1c1f;
+  --card: #1f1f22;
+  --ink: #f4f2ec;
+  --ink-2: #a9a9ae;
+  --line: rgba(244, 242, 236, 0.12);
+  --accent: #d6b37a;
+  --accent-contrast: #1c1c1e;
+  --scene: #2a2622;
+  --ok: #7cc48f;
+  --warn: #e0b060;
+}
+html { background: var(--paper); }
+body.wc-store { background: var(--paper); color: var(--ink); }
+body.wc-store ::selection { background: var(--ink); color: var(--paper); }
+
+.wc-skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+.wc-skip:focus, .wc-skip:focus-visible { top: 12px; outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.wc-wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
+@media (min-width: 768px) { .wc-wrap { width: min(1280px, 100% - 64px); } }
+
+/* header */
+.wc-head { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid var(--line); }
+.wc-head-in { display: flex; align-items: center; gap: 20px; height: 64px; }
+.wc-logo { font-family: var(--font-serif); font-size: 1.65rem; letter-spacing: .01em; line-height: 1; display: inline-block; transform-origin: left center; transition: transform .4s var(--ease-out), opacity .3s; }
+.wc-logo:hover { transform: scale(1.04); } /* r9: no letter-spacing, so the nav never moves */
+.wc-nav { display: none; gap: 4px; margin-left: 12px; }
+.wc-nav a { position: relative; padding: 8px 12px; border-radius: 999px; font-size: .92rem; color: var(--ink-2); transition: color .25s, background .25s; }
+.wc-nav a:hover { color: var(--ink); background: var(--paper-2); }
+.wc-nav a::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1.5px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+.wc-nav a:hover::before { transform: scaleX(1); }
+.wc-nav a[aria-current="page"] { color: var(--ink); }
+.wc-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1.5px; background: var(--ink); }
+.wc-head-r { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.wc-icon { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; color: var(--ink); transition: background .25s; font-size: .85rem; gap: 6px; grid-auto-flow: column; }
+.wc-icon:hover { background: var(--paper-2); }
+.wc-badge { min-width: 20px; height: 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .72rem; display: inline-grid; place-items: center; padding: 0 5px; }
+.wc-lang { display: none; gap: 2px; }
+.wc-lang a { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; font-size: .76rem; letter-spacing: .08em; color: var(--ink-2); transition: background .25s, color .25s; }
+.wc-lang a:hover { background: var(--paper-2); color: var(--ink); }
+.wc-lang a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.wc-burger { display: inline-grid; }
+@media (min-width: 1024px) { .wc-nav, .wc-lang { display: flex; } .wc-burger { display: none; } }
+.wc-sheet { position: fixed; inset: 64px 0 0 0; background: var(--paper); z-index: 59; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; animation: wc-fade .25s var(--ease-out); overflow: auto; }
+.wc-sheet a.big { font-family: var(--font-serif); font-size: 2rem; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+@keyframes wc-fade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* buttons */
+.wc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: .95rem; font-weight: 500; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); transition: transform .35s var(--ease-out), background .25s, color .25s, box-shadow .35s; cursor: pointer; white-space: nowrap; }
+.wc-btn { position: relative; overflow: hidden; isolation: isolate; }
+/* the press answers like cloth turned inside out: the opposite tone sweeps across from the left and the text flips with it */
+.wc-btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--paper); transform: scaleX(0); transform-origin: left center; transition: transform .5s var(--ease-out); }
+.wc-btn.ghost::before { background: var(--ink); }
+.wc-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); color: var(--ink); }
+.wc-btn:hover::before, .wc-btn:focus-visible::before { transform: scaleX(1); }
+.wc-btn:focus-visible { color: var(--ink); }
+.wc-btn.ghost:focus-visible { color: var(--paper); }
+.wc-btn:disabled::before { transform: scaleX(0); }
+.wc-btn:active { transform: translateY(0); }
+.wc-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.wc-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.wc-btn.ghost:hover { color: var(--paper); border-color: var(--ink); }
+.wc-btn:disabled:hover { color: var(--paper); }
+.wc-btn.ghost:disabled:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .wc-btn::before { transition: none; } }
+.wc-btn.sm { min-height: 40px; padding: 0 16px; font-size: .85rem; }
+.wc-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; color: var(--ink); background: transparent; transition: background .25s, color .25s, border-color .25s; cursor: pointer; white-space: nowrap; }
+.wc-chip:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 6px 16px -10px rgba(28,28,30,.45); }
+.wc-chip { transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease-out), box-shadow .25s; }
+.wc-chip[aria-pressed="true"], .wc-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.wc-link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .25s; }
+.wc-link:hover { text-decoration-color: var(--accent); text-underline-offset: 7px; background: var(--paper-2); box-shadow: 0 0 0 5px var(--paper-2); border-radius: 6px; }
+.wc-link { transition: text-decoration-color .25s, text-underline-offset .3s var(--ease-out), background .25s, box-shadow .25s; }
+.wc-hit { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+
+/* type */
+.wc-display { font-family: var(--font-serif); font-weight: 500; line-height: 1; letter-spacing: -.015em; font-size: clamp(3rem, 9vw, 7.2rem); }
+.wc-h2 { font-family: var(--font-serif); font-weight: 500; line-height: 1.02; font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.01em; }
+.wc-h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; line-height: 1.1; }
+.wc-lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--ink-2); line-height: 1.5; max-width: 34ch; }
+.wc-kicker { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.wc-muted { color: var(--ink-2); }
+
+/* hero */
+.wc-hero { display: grid; gap: 28px; padding-block: 28px 16px; align-items: center; }
+@media (min-width: 900px) { .wc-hero { grid-template-columns: 0.9fr 1.1fr; padding-block: 40px 24px; min-height: calc(100svh - 120px); } }
+/* the whole look must show: model head to shoes beside the whole set scene (4:5). Column widths follow the
+   pictures' own shapes (model ~0.32, scene 0.8), so nothing is cropped; the caption sits under the picture. */
+.wc-stage { position: relative; width: 100%; display: grid; gap: 12px; }
+.wc-stage .slide { position: absolute; inset: 0; display: grid; grid-template-columns: 34fr 66fr; grid-template-rows: 100%; opacity: 0; transition: opacity 1.1s var(--ease-out); }
+.wc-stage .slide.on { opacity: 1; }
+.wc-stage .slide img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.wc-stage .slide .model { position: relative; min-height: 0; padding: 3% 2% 2%; transform: scale(1.04); opacity: 0; transition: transform 7s linear, opacity .25s ease; }
+/* one person at a time: the leaving model goes quickly, the next one steps in once the stage is clear (no double figure) */
+.wc-stage .slide.on .model { transform: scale(1); opacity: 1; transition: transform 7s linear, translate .6s var(--ease-out), opacity .6s var(--ease-out) .3s; }
+.wc-stage .slide .model img { object-fit: contain; object-position: bottom center; transform-origin: 50% 100%; animation: wc-breathe 4.6s ease-in-out infinite; }
+@keyframes wc-breathe { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.004, 1.009); } }
+.wc-stage .slide .flat { transform: scale(1); transition: transform 7s linear; }
+.wc-stage .slide.on .flat { transform: scale(1.02); } /* a new look enters at its true size and only then drifts closer */
+.wc-stage .tag { width: min(100%, calc((100svh - 230px) * 1.125)); justify-self: center; display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 14px 16px; border-radius: 18px; background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(10px); }
+/* the picture is the control: three invisible parts, previous / pose / next */
+.wc-stage .zones { position: absolute; inset: 0; display: grid; grid-template-columns: 30fr 40fr 30fr; z-index: 2; }
+.wc-stage .zones .z { background: transparent; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+.wc-stage .zones .prev { cursor: w-resize; }
+.wc-stage .zones .next { cursor: e-resize; }
+.wc-stage .zones .pose { cursor: pointer; }
+.wc-stage .zones .pose:disabled { cursor: default; }
+/* the three zones answer the pointer with light, not arrows: a soft glow rises on the side you would move to */
+.wc-stage .zones .z { position: relative; transition: background .5s var(--ease-out); }
+@media (hover: hover) {
+  .wc-stage .zones .prev:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%); }
+  .wc-stage .zones .next:hover { background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%); }
+  .wc-stage .zones .pose:not(:disabled):hover { background: radial-gradient(closest-side, color-mix(in srgb, var(--card) 45%, transparent), transparent); }
+  .wc-stage:has(.prev:hover) .slide.on .model { translate: 6px 0; }
+  .wc-stage:has(.next:hover) .slide.on .model { translate: -6px 0; }
+  .wc-stage .slide .model { transition: transform 7s linear, translate .6s var(--ease-out), opacity .25s ease; }
+}
+.wc-stage .ticks { position: absolute; top: 16px; left: 50%; translate: -50% 0; z-index: 3; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.wc-stage .ticks li { width: 26px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--card) 60%, transparent); overflow: hidden; position: relative; }
+.wc-stage .ticks li.on::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: left; animation: wc-tick var(--dur, 6500ms) linear both; }
+.wc-stage.hold .ticks li.on::after { animation: none; transform: none; }
+@keyframes wc-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .wc-stage .ticks li.on::after { animation: none; } .wc-stage .slide .model { transition: none; translate: none !important; } }
+@media (max-width: 899px) { .wc-stage .ticks { top: auto; bottom: 8px; gap: 5px; } .wc-stage .ticks li { width: 16px; } }
+.wc-stage .zones .z:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; border-radius: 22px; }
+@media (prefers-reduced-motion: reduce) { .wc-stage .slide, .wc-stage .slide .model, .wc-stage .slide .flat { transition: none; transform: none; } .wc-stage .slide .model img { animation: none; } }
+
+/* look grid */
+.wc-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .wc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1200px) { .wc-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wc-grid.cap8 > :nth-child(n+9) { display: none; } }
+.wc-card { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.wc-card .pic { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--scene); }
+.wc-card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .6s var(--ease-out), transform .9s var(--ease-out); }
+.wc-card .pic .m { object-fit: contain; object-position: bottom center; padding-top: 8%; }
+.wc-card .pic .f { object-fit: cover; opacity: 0; transform: scale(1.04); }
+/* the model picture gives way to the set picture only when there IS a set picture: a card never goes blank on hover */
+@media (hover: hover) { .wc-card:hover .pic .f { opacity: 1; transform: scale(1); } .wc-card:hover .pic:has(.f.on) .m { opacity: 0; } }
+/* the set picture only replaces the model once it has really arrived, so a card is never blank under the pointer */
+.wc-card .pic .f:not(.on) { opacity: 0 !important; }
+.wc-card .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.wc-card .t { font-size: .95rem; font-weight: 500; }
+.wc-card .row .t:last-child { white-space: nowrap; }
+.wc-card .s { font-size: .82rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wc-card .acts { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; z-index: 2; }
+.wc-round { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); border: 1px solid var(--line); transition: background .25s, color .25s, transform .3s var(--ease-out); cursor: pointer; }
+.wc-round:hover { background: var(--ink); color: var(--paper); transform: scale(1.06); }
+.wc-round[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.wc-demo { position: absolute; left: 10px; top: 10px; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--ink); z-index: 2; }
+
+/* sections */
+.wc-sec { padding-block: 44px; }
+@media (min-width: 900px) { .wc-sec { padding-block: 64px; } }
+.wc-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.wc-rail { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.wc-rail::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) { .wc-rail { padding-right: 32px; } }
+/* the places fill the grid width on wide screens: no ragged right edge */
+@media (min-width: 761px) { .wc-rail.places { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; } .wc-rail.places .wc-place { width: auto; } }
+.wc-rail > * { scroll-snap-align: start; flex: none; }
+.wc-place { position: relative; width: 200px; aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden; background: var(--scene); }
+.wc-place img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; padding-top: 10%; transition: transform .8s var(--ease-out); }
+.wc-place:hover img { transform: scale(1.04); }
+.wc-place span { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: var(--card); font-size: .9rem; }
+.wc-panel { border-radius: 28px; background: var(--card); border: 1px solid var(--line); padding: 24px; }
+@media (min-width: 900px) { .wc-panel { padding: 40px; } }
+.wc-split { display: grid; gap: 24px; }
+@media (min-width: 900px) { .wc-split { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; } }
+
+/* look page */
+.wc-lookpage { display: grid; gap: 20px; padding-block: 20px 64px; }
+@media (min-width: 1000px) { .wc-lookpage { grid-template-columns: 1.35fr 1fr; gap: 24px; padding-block: 32px 88px; align-items: start; } .wc-lookpage .buy { position: sticky; top: 88px; } .wc-lookpage > :first-child { position: sticky; top: 88px; } }
+.wc-tile { position: relative; border-radius: 28px; overflow: hidden; background: var(--scene); aspect-ratio: 4/5; }
+.wc-tile img { width: 100%; height: 100%; object-fit: cover; }
+.wc-tile.model img { object-fit: contain; object-position: bottom; padding-top: 6%; }
+.wc-tile .lab { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: 999px; background: var(--card); font-size: .85rem; }
+.wc-line { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.wc-line .th { width: 72px; height: 84px; border-radius: 14px; background: var(--scene); display: grid; place-items: center; overflow: hidden; }
+.wc-line .th img { max-width: 88%; max-height: 88%; object-fit: contain; }
+.wc-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wc-size { min-width: 44px; height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); font-size: .82rem; transition: background .2s, color .2s, border-color .2s; cursor: pointer; }
+.wc-size:hover { border-color: var(--ink); background: var(--paper-2); transform: translateY(-1px); }
+.wc-size { transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease-out); }
+.wc-size[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* forms */
+.wc-input { width: 100%; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1rem; }
+.wc-input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+textarea.wc-input { padding: 12px 16px; min-height: 96px; }
+.wc-label { display: grid; gap: 6px; font-size: .88rem; color: var(--ink-2); }
+.wc-drop { position: relative; display: grid; place-items: center; gap: 6px; aspect-ratio: 3/4; border-radius: 18px; border: 1.5px dashed var(--line); background: var(--paper-2); color: var(--ink-2); font-size: .82rem; text-align: center; padding: 10px; cursor: pointer; overflow: hidden; transition: border-color .25s; }
+.wc-drop:hover { border-color: var(--ink); }
+.wc-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--paper-2); }
+.wc-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.wc-status { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); }
+.wc-status::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--ink-2); }
+.wc-status.on_sale::before { background: var(--ok); }
+.wc-status.rejected::before, .wc-status.need_photo::before { background: var(--warn); }
+.wc-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 999px; font-size: .9rem; box-shadow: 0 12px 32px -12px rgba(0,0,0,.5); animation: wc-fade .3s var(--ease-out); max-width: calc(100vw - 32px); }
+.wc-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.wc-table th, .wc-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.wc-table th { font-weight: 500; color: var(--ink-2); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+
+/* footer */
+.wc-foot { border-top: 1px solid var(--line); padding-block: 40px 32px; margin-top: 24px; font-size: .9rem; }
+.wc-foot-in { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: start; }
+.wc-foot nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.wc-foot a { color: var(--ink-2); transition: color .2s; display: inline-flex; align-items: center; min-height: 44px; }
+.wc-foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* reveal on scroll (only when motion is allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .wc-reveal > * { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(8px); transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out), filter .9s var(--ease-out); transition-delay: calc(var(--i, 0) * 75ms); }
+  .wc-reveal.in > * { opacity: 1; transform: none; filter: none; }
+}
+
+/* Model photos have a near-white studio background: melt it into the card colour (light) or keep a light card (dark). */
+/* s25: model pictures have a see-through background, so every card keeps the theme's own scene tone (dark in dark mode) */
+
+/* touch screens never show the hover scene: do not download it there */
+@media (hover: none) { .wc-card .pic .f { display: none; } @media (prefers-reduced-motion: no-preference) { .wc-card .pic .f { display: block; } } }
+/* page arrival: a short fade-up, none for reduced motion */
+@keyframes wc-in { from { opacity: .25; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.wc-page.in { animation: wc-in .45s var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .wc-page { animation: none; } .wc-chip:hover { transform: none; } .wc-nav a::before { transition: none; } }
+
+.wc-stage .slides { position: relative; aspect-ratio: 9 / 8; width: min(100%, calc((100svh - 230px) * 1.125)); justify-self: center; border-radius: 28px; overflow: hidden; background: var(--scene); }
+@media (max-width: 640px) { .wc-stage .slides, .wc-stage .tag { width: 100%; } .wc-stage .slides { border-radius: 22px; } .wc-stage { gap: 10px; } }
+.wc-display .ln { display: block; }
+
+main#main { min-height: calc(100svh - 64px); }
+.wc-look-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wc-look-pics .wc-tile { aspect-ratio: 3 / 5; }
+.wc-look-pics .wc-tile.model img { padding-top: 3%; }
+
+/* ---------- session 26: a look shown by its garments (no person) ---------- */
+.wc-card .pic.board { background: var(--scene); }
+.wc-card .pic img.wc-board-photo { object-fit: cover; }
+.wc-board { position: absolute; inset: 0; }
+.wc-card .pic .wc-board img { position: absolute; inset: auto; width: auto; height: auto; object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(28, 24, 18, .16)) drop-shadow(0 2px 3px rgba(28, 24, 18, .12));
+  transition: transform .7s var(--ease-out); }
+.wc-board .b-up { left: 6%; top: 6%; width: 52%; height: 50%; }
+.wc-board .b-inner { left: 30%; top: 30%; width: 30%; height: 30%; z-index: 0; }
+.wc-board .b-up { z-index: 1; }
+.wc-board .b-down { right: 5%; top: 8%; width: 40%; height: 84%; }
+.wc-board .b-shoes { left: 10%; bottom: 6%; width: 36%; height: 26%; z-index: 2; }
+.wc-board .b-dress { left: 14%; top: 5%; width: 56%; height: 80%; }
+.wc-board .b-side { right: 4%; top: 8%; width: 36%; height: 44%; }
+@media (hover: hover) {
+  .wc-set:hover .wc-board .b-up, .wc-set:hover .wc-board .b-dress { transform: translate(-2%, -1.5%) rotate(-1.2deg); }
+  .wc-set:hover .wc-board .b-down { transform: translate(1.5%, 0) rotate(.8deg); }
+  .wc-set:hover .wc-board .b-shoes { transform: translate(-2%, 2%); }
+  .wc-set:hover .pic img.wc-board-photo { transform: scale(1.03); }
+}
+.wc-card .pic img.wc-board-photo { transition: transform .9s var(--ease-out); }
+
+/* garment circles (stylist): dark only when chosen, not on hover */
+.wc-pickc { width: 5rem; height: 5rem; flex: none; border-radius: 999px; overflow: hidden; padding: 4px; background: var(--card);
+  border: 1px solid var(--line); transition: border-color .2s, transform .25s var(--ease-out), background-color .25s; }
+.wc-pickc img { width: 100%; height: 100%; object-fit: contain; }
+.wc-pickc:hover { border-color: var(--ink); transform: translateY(-2px); }
+.wc-pickc[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.wc-pickc:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* set price */
+.wc-deal { display: inline-flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.wc-deal s { color: var(--ink-2); font-size: .9em; }
+.wc-deal .off { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--paper); letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) { .wc-board img, .wc-pickc, .wc-card .pic img.wc-board-photo { transition: none; } }
+
+/* session 26: shop panel */
+.wc-credit { display: grid; justify-items: end; gap: 2px; padding: 10px 16px; border-radius: 16px; border: 1px solid var(--line); }
+.wc-credit strong { font-size: 1.25rem; font-weight: 500; }
+.wc-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.wc-pick { width: 100%; display: grid; gap: 4px; padding: 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); text-align: left; cursor: pointer; transition: border-color .2s, transform .25s var(--ease-out), opacity .2s; }
+.wc-pick img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: var(--scene); }
+.wc-pick:hover { transform: translateY(-2px); border-color: var(--ink); }
+.wc-pick[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.wc-pick:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.wc-mini-board { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--scene); }
+.wc-mini-board img { object-fit: contain !important; }
+.wc-av { display: grid; gap: 6px; }
+.wc-av img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; background: var(--scene); }
+@media (prefers-reduced-motion: reduce) { .wc-pick, .wc-pick:hover { transition: none; transform: none; } }
+.wc-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.wc-kpis > div { padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); display: grid; gap: 4px; }
+.wc-kpis dt { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.wc-kpis dd { font-size: 1.6rem; font-weight: 500; }
+.wc-kpis small { font-size: .8rem; font-weight: 400; color: var(--ink-2); }
+
+/* session 26: avatar room */
+.wc-room { display: grid; gap: 28px; }
+@media (min-width: 900px) { .wc-room { grid-template-columns: minmax(280px, 0.8fr) 1.2fr; align-items: start; } }
+.wc-room-stage { position: relative; display: grid; justify-items: center; padding: 24px 16px 12px; border-radius: 28px; background: var(--scene); min-height: 420px; }
+@media (min-width: 900px) { .wc-room-stage { position: sticky; top: 88px; } }
+@media (max-width: 899px) { .wc-room-stage { min-height: 0; position: sticky; top: 65px; z-index: 3; padding: 10px 12px 8px; box-shadow: 0 10px 24px -18px rgb(0 0 0 / .35); } .wc-room .wc-room-model { max-height: 34svh; } }
+.wc-room-model { width: 100%; max-width: 300px; aspect-ratio: 453 / 1400; max-height: calc(100svh - 200px); border: 0; padding: 0; background: transparent; cursor: pointer; }
+.wc-room-model:disabled { cursor: default; }
+/* s29: dressing — the new look is drawn over the old one from head to toe under a thin warm band of light */
+.wc-room-model { position: relative; }
+.wc-room-model img.under { position: absolute; inset: 0; animation: none; }
+.wc-room-model img.dress { position: relative; animation: wc-room-dress 1.05s cubic-bezier(.65,.05,.25,1) both; }
+@keyframes wc-room-dress { from { clip-path: polygon(-10% 0, 110% 0, 110% 0, -10% 0); } to { clip-path: polygon(-10% 0, 110% 0, 110% 100%, -10% 100%); } }
+.wc-room-light { position: absolute; left: -6%; right: -6%; top: 0; height: 2px; pointer-events: none; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 85%, #f3d9a8) 20%, #fff 50%, color-mix(in srgb, #fff 85%, #f3d9a8) 80%, transparent);
+  box-shadow: 0 0 18px 6px color-mix(in srgb, #fff 55%, transparent); animation: wc-light 1.05s cubic-bezier(.65,.05,.25,1) both; }
+@keyframes wc-light { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.wc-room-model img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; transform-origin: 50% 100%; animation: wc-breathe 4.6s ease-in-out infinite; }
+@keyframes wc-in { from { opacity: 0; transform: translateY(8px); } }
+.wc-room-model:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 16px; }
+.wc-room-name { font-size: .9rem; }
+.wc-room-note { font-size: .85rem; color: var(--ink-2); text-align: center; max-width: 30ch; }
+.wc-room-picks, .wc-room-looks { display: flex; flex-wrap: wrap; gap: 10px; }
+.wc-room-pick { position: relative; width: 76px; height: 112px; display: grid; place-items: center; border-radius: 16px; border: 1px solid var(--line); background: var(--scene); overflow: hidden; cursor: pointer; font-size: 1.6rem; color: var(--ink-2); transition: border-color .2s, transform .25s var(--ease-out); }
+.wc-room-pick.sm { width: 52px; height: 76px; }
+.wc-room-pick img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; padding-top: 6px; }
+.wc-room-pick .lbl { position: absolute; inset: auto 0 0; font-size: .68rem; padding: 3px 4px; background: color-mix(in srgb, var(--card) 85%, transparent); color: var(--ink); }
+.wc-room-pick:hover { transform: translateY(-2px); border-color: var(--ink); }
+.wc-room-pick[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.wc-room-pick.add { border-style: dashed; }
+/* s29: faceless body forms */
+.wc-shapes { display: flex; flex-wrap: wrap; gap: 8px; }
+.wc-shape { width: 74px; display: grid; gap: 4px; justify-items: center; padding: 6px 4px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--scene); cursor: pointer; font-size: .72rem; color: var(--ink); transition: border-color .2s, transform .25s var(--ease-out); }
+.wc-shape img { width: 100%; height: 118px; object-fit: contain; object-position: bottom; }
+.wc-shape:hover { transform: translateY(-2px); border-color: var(--ink); }
+.wc-shape[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .wc-shape, .wc-shape:hover { transition: none; transform: none; } }
+.wc-room-x { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: .8rem; line-height: 1; }
+.wc-room-look { width: 104px; display: grid; gap: 4px; text-align: left; border: 1px solid var(--line); border-radius: 16px; padding: 6px; background: var(--card); cursor: pointer; transition: border-color .2s, transform .25s var(--ease-out); }
+.wc-room-look img { width: 100%; height: 132px; object-fit: contain; object-position: bottom; border-radius: 10px; background: var(--scene); }
+.wc-room-look:hover { transform: translateY(-2px); border-color: var(--ink); }
+.wc-room-look[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .wc-room-model img, .wc-room-model img.dress { animation: none; } .wc-room-light, .wc-room-model img.under { display: none; } .wc-room-pick, .wc-room-look, .wc-room-pick:hover, .wc-room-look:hover { transition: none; transform: none; } }
+
+/* s26 dark mode: a quiet night studio. Warm light falls from above onto the model, a soft shadow under the feet,
+   a faint gold glow on the page and gold for deals. Photos are never filtered, so garment colours stay true. */
+:root[data-theme="dark"] {
+  --paper: #121110;
+  --paper-2: #1d1b19;
+  --card: #1a1917;
+  --ink: #f2efe8;
+  --ink-2: #aaa69e;
+  --line: rgba(242, 239, 232, 0.1);
+  --scene: #24201b;
+  --studio: radial-gradient(42% 5% at 50% 95%, rgba(0, 0, 0, 0.55), transparent 70%),
+            radial-gradient(110% 75% at 50% 6%, #3b342b 0%, #29241e 42%, #1a1815 100%);
+}
+:root[data-theme="dark"] body.wc-store {
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(214, 179, 122, 0.08), transparent 65%),
+    radial-gradient(700px 480px at -10% 40%, rgba(214, 179, 122, 0.035), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+}
+:root[data-theme="dark"] .wc-head { background: color-mix(in srgb, var(--paper) 76%, transparent); backdrop-filter: blur(16px) saturate(1.15); -webkit-backdrop-filter: blur(16px) saturate(1.15); }
+:root[data-theme="dark"] .wc-card .pic,
+:root[data-theme="dark"] .wc-stage .slides,
+:root[data-theme="dark"] .wc-room-stage,
+:root[data-theme="dark"] .wc-tile,
+:root[data-theme="dark"] .wc-place { background: var(--studio); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.8); }
+:root[data-theme="dark"] .wc-stage .slide .flat { box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.35); }
+:root[data-theme="dark"] .wc-panel { background: linear-gradient(180deg, #1e1c1a, var(--card)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+:root[data-theme="dark"] .wc-display { background: linear-gradient(180deg, #f6f3ec 30%, #d9c6a4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] .wc-btn:not(.ghost):hover { box-shadow: 0 12px 32px -12px rgba(214, 179, 122, 0.45); }
+:root[data-theme="dark"] .wc-btn.ghost { border-color: rgba(242, 239, 232, 0.18); }
+:root[data-theme="dark"] .wc-deal .off { background: var(--accent); color: var(--accent-contrast); }
+:root[data-theme="dark"] .wc-badge { background: var(--accent); color: var(--accent-contrast); }
+:root[data-theme="dark"] .wc-nav a[aria-current="page"]::after, :root[data-theme="dark"] .wc-nav a::before { background: var(--accent); }
+:root[data-theme="dark"] .wc-card:hover .pic { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 28px 56px -26px rgba(214, 179, 122, 0.22); }
+:root[data-theme="dark"] .wc-card .pic { transition: box-shadow .5s var(--ease-out); }
+
+/* the switch between light and dark fades instead of snapping */
+html.wc-theming, html.wc-theming body, html.wc-theming .wc-head, html.wc-theming .wc-panel, html.wc-theming .wc-card .pic,
+html.wc-theming .wc-stage .slides, html.wc-theming .wc-btn, html.wc-theming .wc-room-stage {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { html.wc-theming, html.wc-theming * { transition: none !important; } }
+:root[data-theme="dark"] .wc-stage .slide .model { background: var(--studio); }
+
+/* s26 phones: three looks per row, compact captions (title, then price, shop line hidden) */
+@media (max-width: 767px) {
+  .wc-grid:has(.wc-card) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .wc-grid .wc-card { gap: 6px; }
+  .wc-grid .wc-card .pic { border-radius: 14px; }
+  .wc-grid .wc-card .row { flex-direction: column; gap: 1px; align-items: flex-start; }
+  .wc-grid .wc-card .t { font-size: .74rem; line-height: 1.25; }
+  .wc-grid .wc-card .t.p { font-size: .78rem; }
+  .wc-grid .wc-card .wc-deal { gap: .3rem; }
+  .wc-grid .wc-card .s { display: none; }
+}
+
+/* quick window: a sheet from the bottom on phones, a centred panel on larger screens */
+.wc-quick { margin: auto auto 0; width: 100%; max-width: 100%; max-height: 90svh; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--card); color: var(--ink); box-shadow: 0 -20px 60px -20px rgba(0,0,0,.45); overflow: auto; overscroll-behavior: contain; animation: wc-sheet-in .38s var(--ease-out); }
+.wc-quick::backdrop { background: rgba(10, 10, 10, .42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: wc-fade-in .3s ease; }
+.wc-quick.out { animation: wc-sheet-out .22s ease forwards; }
+.wc-quick.out::backdrop { animation: wc-fade-out .22s ease forwards; }
+.wc-quick .in { position: relative; display: grid; gap: 18px; padding: 22px 16px calc(20px + env(safe-area-inset-bottom)); }
+.wc-quick .in::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin-top: -10px; }
+.wc-quick .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 99px; font-size: 1.4rem; line-height: 1; color: var(--ink); background: var(--paper-2); z-index: 1; }
+.wc-quick .stage { position: relative; display: grid; gap: 10px; min-width: 0; }
+.wc-quick .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; height: min(58svh, 470px); background: var(--scene); cursor: grab; touch-action: pan-x pan-y; outline: none; }
+.wc-quick .track::-webkit-scrollbar { display: none; }
+.wc-quick .track:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.wc-quick .track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.wc-quick .sl { position: relative; flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; overflow: hidden; }
+.wc-quick .sl img { width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; pointer-events: none; }
+.wc-quick .sl.m img { object-fit: contain; object-position: bottom; padding-top: 10px; animation: wc-q-focus .7s var(--ease-out) both; }
+.wc-quick .sl.f img { object-fit: cover; }
+@keyframes wc-q-focus { from { filter: blur(10px); transform: scale(1.04); opacity: .4; } to { filter: none; transform: none; opacity: 1; } }
+.wc-quick .dots { display: flex; justify-content: center; gap: 4px; }
+.wc-quick .dots button { width: 28px; height: 24px; display: grid; place-items: center; }
+.wc-quick .dots button::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--line); transition: width .35s var(--ease-out), background .35s; }
+.wc-quick .dots button.on::before { width: 22px; background: var(--accent); }
+.wc-quick .hs { position: absolute; transform: translate(-50%, -50%); z-index: 1; }
+.wc-quick .hs .dot { position: relative; width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center; }
+.wc-quick .hs .dot::before { content: ""; width: 12px; height: 12px; border-radius: 99px; background: rgba(255,255,255,.95); box-shadow: 0 0 0 1px rgba(28,28,30,.35), 0 0 0 5px rgba(28,28,30,.16), 0 2px 8px rgba(0,0,0,.3); transition: transform .3s var(--ease-out); }
+.wc-quick .hs .dot::after { content: ""; position: absolute; inset: 4px; border-radius: 99px; border: 1px solid rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(28,28,30,.18); animation: wc-q-pulse 2.4s ease-out infinite; }
+.wc-quick .hs .dot:hover::before, .wc-quick .hs.on .dot::before { transform: scale(1.25); background: var(--accent); }
+.wc-quick .hs .tip { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 4px; display: grid; gap: 1px; white-space: nowrap; padding: 7px 11px; border-radius: 12px; font-size: .78rem; line-height: 1.25; color: var(--ink); background: color-mix(in srgb, var(--card) 78%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border: 1px solid color-mix(in srgb, var(--card) 60%, transparent); box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .25s, translate .35s var(--ease-out); }
+.wc-quick .hs .tip b { font-weight: 500; }
+.wc-quick .hs .tip span { color: var(--muted, inherit); }
+.wc-quick .hs.on .tip, .wc-quick .hs .dot:hover + .tip, .wc-quick .hs .dot:focus-visible + .tip { opacity: 1; translate: -50% 0; }
+@keyframes wc-q-pulse { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+.wc-quick .szs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wc-quick .szs .wc-size { min-width: 38px; min-height: 34px; }
+.wc-quick .szs .add { margin-left: auto; }
+.wc-quick .done { gap: 6px; }
+.wc-quick .ck { display: inline-block; animation: wc-q-check .45s var(--ease-out) both; }
+@keyframes wc-q-check { from { transform: scale(0) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.wc-quick .acts { display: grid; gap: 10px; }
+.wc-quick .info > * { animation: wc-q-rise .6s var(--ease-out) both; }
+.wc-quick .info > :nth-child(2) { animation-delay: .05s; } .wc-quick .info > :nth-child(3) { animation-delay: .1s; }
+.wc-quick .info > :nth-child(4) { animation-delay: .15s; } .wc-quick .info > :nth-child(5) { animation-delay: .2s; }
+@keyframes wc-q-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.wc-quick .info { display: grid; gap: 12px; align-content: start; }
+.wc-quick .pieces { display: grid; gap: 8px; }
+.wc-quick .pieces li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 6px; border-radius: 14px; border: 1px solid var(--line); }
+.wc-quick .pieces img { width: 56px; height: 64px; object-fit: contain; border-radius: 10px; background: var(--scene); }
+.wc-quick .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+.wc-quick .acts .wc-btn { width: 100%; justify-content: center; }
+@media (min-width: 768px) {
+  .wc-quick { margin: auto; width: min(880px, 100% - 64px); max-height: min(720px, 90svh); border-radius: 28px; animation-name: wc-pop-in; }
+  .wc-quick.out { animation-name: wc-pop-out; }
+  .wc-quick .in { grid-template-columns: 1.05fr 1fr; gap: 28px; padding: 28px; }
+  .wc-quick .in::before { display: none; }
+  .wc-quick .track { height: min(620px, 80svh); }
+  .wc-quick .acts { grid-template-columns: 1fr 1fr; }
+}
+:root[data-theme="dark"] .wc-quick { background: linear-gradient(180deg, #1f1d1a, var(--card)); }
+:root[data-theme="dark"] .wc-quick .track, :root[data-theme="dark"] .wc-quick .pieces img { background: var(--studio); }
+@keyframes wc-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes wc-sheet-out { to { transform: translateY(100%); } }
+@keyframes wc-pop-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes wc-pop-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes wc-fade-in { from { opacity: 0; } }
+@keyframes wc-fade-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wc-quick, .wc-quick::backdrop, .wc-quick.out, .wc-quick.out::backdrop, .wc-quick .sl.m img, .wc-quick .info > *, .wc-quick .hs .dot::after, .wc-quick .ck { animation: none; } }
+html:has(.wc-quick[open]) { overflow: hidden; }
+
+/* s26 page changes: the old page fades, the new one rises; a look picture glides into the look page; the header stays */
+.vt-look { view-transition-name: look-pic; }
+.wc-head { view-transition-name: wc-head; }
+/* like a garment laid on the table: the old page settles back and dims, the new one unfolds upward from the hem */
+::view-transition-old(root) { animation: wc-vt-out .3s var(--ease-out) both; }
+::view-transition-new(root) { animation: wc-vt-in .8s var(--ease-out) .12s both; }
+::view-transition-group(look-pic) { animation-duration: .7s; animation-timing-function: var(--ease-out); }
+::view-transition-group(wc-head) { animation: none; }
+@keyframes wc-vt-out { to { opacity: 0; transform: scale(.97); filter: blur(2px); } }
+@keyframes wc-vt-in { from { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); transform: translateY(40px); opacity: 0; } 55% { opacity: 1; } to { clip-path: inset(0 0 0 0 round 0); transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+html[lang="tr"] .wc-display { line-height: 1.08; }
+.wc-card .row .t:not(.p) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* s26 r4: one wide still between the grids, a set laid out across the whole page with its name set in the type of the title */
+.wc-feature { position: relative; display: grid; border-radius: 28px; overflow: hidden; background: var(--scene); color: var(--ink); }
+.wc-feature img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; transition: transform 1.2s var(--ease-out); }
+.wc-feature .cap { display: grid; gap: 10px; align-content: end; padding: 22px; }
+.wc-feature .k { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+@media (min-width: 900px) {
+  /* the set picture keeps its own 4:5 frame (nothing of the set is cut off), the words take the rest */
+  .wc-feature { grid-template-columns: minmax(0, 460px) 1fr; }
+  .wc-feature img { aspect-ratio: 4 / 5; }
+  .wc-feature .cap { padding: 56px; gap: 14px; }
+}
+@media (hover: hover) { .wc-feature:hover img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .wc-feature img { transition: none; } .wc-feature:hover img { transform: none; } }
+/* s28: the big set picture comes into focus like a camera moving in while it scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wc-feature .pics > img:first-child { animation: wc-cam linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    .wc-feature .cap > * { animation: wc-cap linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes wc-cam { from { transform: scale(1.14); filter: blur(6px); } to { transform: scale(1); filter: none; } }
+    @keyframes wc-cap { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  }
+}
+.wc-feature:hover .wc-btn, .wc-feature:focus-visible .wc-btn { color: var(--ink); }
+.wc-feature:hover .wc-btn::before, .wc-feature:focus-visible .wc-btn::before { transform: scaleX(1); }
+.wc-feature:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* s26 r5: the small header controls answer with movement, not only a colour change */
+.wc-icon svg { transition: transform .5s var(--ease-out); }
+@media (hover: hover) { .wc-icon:hover svg { transform: rotate(-24deg) scale(1.08); } }
+.wc-icon:active svg { transform: scale(.9); }
+.wc-lang a { position: relative; }
+.wc-lang a::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+.wc-lang a:hover::after, .wc-lang a:focus-visible::after, .wc-lang a[aria-current="true"]::after { transform: scaleX(1); }
+/* a long row of chips on the phone fades out at the edge, so it reads as "there is more" */
+@media (max-width: 760px) {
+  .wc-rail:not(.places) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .wc-icon svg, .wc-lang a::after { transition: none; } .wc-icon:hover svg { transform: none; } }
+
+/* s26 r6b signature: when the run moves on, nothing is ever half transparent. The new set is laid over the old one
+   like fresh linen pulled across the table (right to left), then the model is dressed from the feet up over the old
+   model. Only when both have landed does the old look go. The very first look stays still (first paint). */
+.wc-stage .slide .ghost { display: none; }
+.wc-stage.moved .slide { transition: opacity 0s linear 1.5s; }
+.wc-stage.moved .slide.on { transition: none; z-index: 1; }
+.wc-stage.moved .slide.on .model { opacity: 1; background: var(--scene); animation: wc-dress 1s var(--ease-out) .42s both; transition: transform 7s linear, translate .6s var(--ease-out); }
+.wc-stage.moved .slide.on .flat { animation: wc-unroll .9s var(--ease-out) both; }
+@keyframes wc-dress { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wc-unroll { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .wc-stage.moved .slide, .wc-stage.moved .slide.on { transition: none; } .wc-stage.moved .slide.on .model, .wc-stage.moved .slide.on .flat { animation: none; } }
+/* the phone sees the picture in its first screen: the three short words share one line */
+@media (max-width: 640px) { .wc-hero .wc-display { font-size: clamp(2.5rem, 12.5vw, 3.4rem); } .wc-hero .wc-display .ln { display: inline; } .wc-hero .wc-display .ln + .ln::before { content: " "; } .wc-hero { gap: 20px; padding-block: 20px 12px; } }
+
+/* cards: an old and a new price stay on one line */
+.wc-card .row .wc-deal { flex-wrap: nowrap; white-space: nowrap; }
+/* hero caption on the phone: words above, the button across the whole width under them */
+@media (max-width: 640px) { .wc-stage .tag { flex-wrap: wrap; } .wc-stage .tag .wc-btn { width: 100%; justify-content: center; } }
+
+/* /looks: every ninth card is a wide break, the model beside the set laid flat */
+.wc-grid { grid-auto-flow: row dense; }
+.wc-grid .wc-card.wide { grid-column: 1 / -1; }
+@media (min-width: 768px) { .wc-grid .wc-card.wide { grid-column: span 2; } }
+.wc-card.wide .pic { aspect-ratio: 8 / 5; display: grid; grid-template-columns: 34fr 66fr; }
+.wc-card.wide .pic img { position: relative; inset: auto; height: 100%; min-height: 0; }
+.wc-card.wide .pic .m { padding-top: 6%; }
+.wc-card.wide .pic .m { order: 0; }
+.wc-card.wide .pic .w { order: 1; object-fit: cover; transform-origin: right center; }
+@media (hover: hover) { .wc-card.wide:hover .pic .w { transform: scale(1.03); } }
+@media (max-width: 767px) { .wc-grid .wc-card.wide .pic { aspect-ratio: 5 / 4; } .wc-card.wide .pic .w { object-position: 50% 35%; } }
+@media (prefers-reduced-motion: reduce) { .wc-card.wide .pic .w { transition: none; } }
+:root[data-theme="dark"] .wc-stage.moved .slide.on .model { background: var(--studio); }
+.wc-stage.moved .slide:not(.on) .model { opacity: 1; transition: opacity 0s linear 1.5s; } /* the old model stays until the new one covers it */
+@media (prefers-reduced-motion: reduce) { .wc-stage.moved .slide:not(.on) .model { opacity: 0; transition: none; } }
+
+/* r7: the next section peeks above the fold on desktop */
+@media (min-width: 900px) { .wc-hero { min-height: calc(100svh - 160px); padding-bottom: 8px; } .wc-hero + .wc-sec { padding-top: 16px; } }
+/* r7: cards speak the hero verb: the flat-lay wipes in from the right over the model (no fade) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wc-card .pic .f { opacity: 1; transform: none; clip-path: inset(0 0 0 100%); transition: clip-path .7s var(--ease-out); }
+  .wc-card:hover .pic .f { clip-path: inset(0 0 0 0); }
+}
+/* r8: "set of the week" speaks the hero verb too: the model wearing the set wipes in over the flat-lay */
+.wc-feature .pics { position: relative; display: block; overflow: hidden; }
+.wc-feature .pics .on { position: absolute; inset: 6% 0 0; width: 100%; height: 94%; aspect-ratio: auto; object-fit: contain; object-position: 50% 100%;
+  clip-path: inset(0 100% 0 0); transition: clip-path .8s var(--ease-out); pointer-events: none; }
+.wc-feature .pics::after { content: ""; position: absolute; inset: 0; background: var(--scene); opacity: 0; transition: opacity .8s var(--ease-out); pointer-events: none; }
+.wc-feature .pics .on { z-index: 1; }
+@media (hover: hover) {
+  .wc-feature:hover .pics .on, .wc-feature:focus-visible .pics .on { clip-path: inset(0 0 0 0); }
+  .wc-feature:hover .pics::after, .wc-feature:focus-visible .pics::after { opacity: .82; }
+}
+@media (hover: none) { .wc-feature .pics .on, .wc-feature .pics::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wc-feature .pics .on, .wc-feature .pics::after { transition: none; } }
+
+/* r9: set of the week: the caption sits in the middle of its half; on hover the model stands on the plain studio
+   colour (no see-through flat-lay behind her) */
+@media (min-width: 900px) { .wc-feature .cap { align-content: center; } }
+.wc-feature:hover .pics::after, .wc-feature:focus-visible .pics::after { opacity: 1 !important; }
+/* r9: the wide card's picture is exactly as tall as its neighbours (4:5 of one column), so the captions line up */
+@media (min-width: 768px) {
+  .wc-grid .wc-card.wide { container-type: inline-size; }
+  .wc-grid .wc-card.wide .pic { aspect-ratio: auto; height: calc((100cqw - 20px) / 2 * 1.25); }
+}
+/* r9: the side zones answer clearly (no arrows, owner rule): a deeper shade and a thin edge on the side you go to */
+@media (hover: hover) {
+  .wc-stage .zones .z { transition: background .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+  .wc-stage .zones .prev:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 24%, transparent), transparent 75%); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ink) 70%, transparent); }
+  .wc-stage .zones .next:hover { background: linear-gradient(270deg, color-mix(in srgb, var(--ink) 24%, transparent), transparent 75%); box-shadow: inset -3px 0 0 color-mix(in srgb, var(--ink) 70%, transparent); }
+}
+
+/* r10: the main button keeps its dark fill on hover (a deeper wipe, the label stays light); phone hero phrases never break inside; chip rows show they scroll */
+.wc-btn:not(.ghost)::before { background: var(--accent); }
+.wc-btn:not(.ghost):hover, .wc-btn:not(.ghost):focus-visible { color: var(--paper); }
+.wc-feature:hover .wc-btn:not(.ghost), .wc-feature:focus-visible .wc-btn:not(.ghost) { color: var(--paper); }
+@media (max-width: 640px) { .wc-hero .wc-display { display: flex; flex-wrap: wrap; column-gap: .24em; } .wc-hero .wc-display .ln { display: block; white-space: nowrap; } .wc-hero .wc-display .ln + .ln::before { content: none; } }
+@media (max-width: 767px) {
+  .wc-rail:has(> .wc-chip) { -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); padding-inline-end: 40px; }
+}
+
+/* r11: phone buy bar on the look page (price + buy the set) until the real buttons scroll into view */
+.wc-buybar { display: none; }
+@media (max-width: 767px) {
+  .wc-buybar { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: 0 14px 34px -18px rgba(0,0,0,.45); transition: transform .5s var(--ease-out), opacity .3s; }
+  .wc-buybar.off { transform: translateY(150%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wc-buybar { transition: none; } }
+/* r11: text links in the header (sign in, languages) answer with the pill ring and a small lift, not colour alone */
+.wc-lang a, .wc-icon:not(:has(svg)) { transition: background .25s, color .25s, transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+@media (hover: hover) { .wc-lang a:hover, .wc-icon:not(:has(svg)):hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--line); } }
+@media (prefers-reduced-motion: reduce) { .wc-lang a:hover, .wc-icon:not(:has(svg)):hover { transform: none; } }
+
+/* r12: set of the week: the linen flat-lay melts into the band colour instead of stopping at a hard edge */
+@media (min-width: 900px) {
+  .wc-feature .pics > img:not(.on) { -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%); mask-image: linear-gradient(90deg, #000 62%, transparent 100%); }
+}
+/* r12: similar looks: 4 cards fill a 4-column row; on 3-column widths show 3 so no card sits alone */
+@media (max-width: 1199px) { .wc-grid.sim > :nth-child(n+4) { display: none; } }
+/* r12: phones: the row in the middle of the screen shows its flat-lays (template.tsx adds .peek), a soft stagger per card */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .wc-card .pic.peek .f.on { opacity: 1; transform: scale(1); }
+  .wc-card .pic.peek:has(.f.on) .m { opacity: 0; }
+  .wc-grid > :nth-child(3n+2) .pic img { transition-delay: 70ms; }
+  .wc-grid > :nth-child(3n) .pic img { transition-delay: 140ms; }
+}
+
+/* shop page header: words left, the shop's first two looks laid flat on the right (wide screens only) */
+.wc-shophead { display: grid; gap: 2rem; }
+.wc-shophead .cover { display: none; }
+@media (min-width: 1024px) {
+  .wc-shophead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .wc-shophead .cover { display: flex; gap: 14px; }
+  .wc-shophead .cover a { display: block; width: 240px; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--card); }
+  .wc-shophead .cover a:nth-child(2) { margin-top: 48px; }
+  .wc-shophead .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .wc-shophead .cover a:hover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .wc-shophead .cover img { transition: none; } }
+/* phone, 3 cards a row: a look name gets three short lines so it is read whole, not cut with an ellipsis */
+@media (max-width: 767px) { .wc-grid .wc-card .row .t:not(.p) { -webkit-line-clamp: 3; } }
+/* look page piece list: the picture sits level with the name, and the last piece has no line of its own above the total line */
+.wc-lines .wc-line { align-items: start; }
+.wc-lines .wc-line:last-child { border-bottom: 0; }
+/* look page: the "on the model" label sits at the top, clear of the shoes */
+.wc-tile.model .lab { top: 14px; bottom: auto; }
+/* phone: the narrow model picture has no room for the label without covering the face; the pair reads without it */
+@media (max-width: 767px) { .wc-tile.model .lab { display: none; } }
+.wc-lead { text-wrap: pretty; }
+
+/* s28 (jury): the hero zones answer with movement, not just a shade (no arrows, no words: owner rules) */
+.wc-stage .slide .model img, .wc-stage .slide .flat { transition: transform .6s var(--ease-out), filter .6s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wc-stage:has(.z.pose:not(:disabled):hover) .slide.on .model img { transform: translateY(-8px) scale(1.025); filter: drop-shadow(0 18px 18px rgba(0,0,0,.18)); }
+  .wc-stage:has(.z.prev:hover) .slide.on .model img, .wc-stage:has(.z.prev:hover) .slide.on .flat { transform: translateX(14px); }
+  .wc-stage:has(.z.next:hover) .slide.on .model img, .wc-stage:has(.z.next:hover) .slide.on .flat { transform: translateX(-14px); }
+}
+/* s28 (jury): the wide card's flat-lay half is 4:5 like the set picture, so the whole set (shoes too) stays in frame */
+.wc-card.wide .pic { grid-template-columns: 1fr 1fr; }
+.wc-card.wide .pic .w { object-position: 50% 50%; }
+@media (max-width: 767px) { .wc-card.wide .pic .w { object-position: 50% 50%; } }
+/* s28 (jury): blocks settle faster, so a block is never caught half-faded */
+@media (prefers-reduced-motion: no-preference) {
+  .wc-reveal > * { transition-duration: .55s, .7s, .55s; transition-delay: calc(var(--i, 0) * 50ms); }
+}
+/* s28 (jury): phone card titles stop at two lines */
+@media (max-width: 767px) { .wc-grid .wc-card .row .t:not(.p) { -webkit-line-clamp: 2; } }
+/* s28 (jury r2): set of the week on wide screens shows the model and the flat-lay side by side, always (like the hero);
+   no hover wipe, so a resting pointer never leaves the model half drawn over the set */
+@media (min-width: 900px) {
+  .wc-feature { grid-template-columns: minmax(0, 720px) 1fr; }
+  .wc-feature .pics { display: grid; grid-template-columns: 36fr 64fr; }
+  .wc-feature .pics .on { position: relative; inset: auto; order: -1; clip-path: none !important; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; object-position: 50% 100%; padding: 7% 6% 0; }
+  .wc-feature .pics::after { display: none; }
+  .wc-feature .pics > img:not(.on) { -webkit-mask-image: none; mask-image: none; }
+  .wc-feature:hover .pics .on { transform: translateY(-6px); }
+}
+@media (hover: none) and (min-width: 900px) { .wc-feature .pics .on { display: block; } }
+@media (min-width: 900px) {
+  .wc-feature .pics { aspect-ratio: 720 / 576; grid-template-rows: minmax(0, 1fr); }
+  .wc-feature .pics > img { height: 100%; min-height: 0; aspect-ratio: auto; }
+}
+/* s28 (jury r3): the wide card answers the pointer: the model steps forward while the set leans in */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wc-card.wide .pic .m { transition: transform .6s var(--ease-out), filter .6s var(--ease-out); }
+  .wc-card.wide:hover .pic .m { transform: translateY(-8px) scale(1.03); filter: drop-shadow(0 16px 16px rgba(0,0,0,.16)); }
+}
+
+/* s28 (jury r4): "see all" link draws its line from left to right, the arrow steps forward */
+.wc-sec-h .wc-link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wc-sec-h .wc-link { transition: background-size .45s var(--ease-out), color .25s; }
+  .wc-sec-h .wc-link:hover { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; box-shadow: none; animation: wc-line-in .45s var(--ease-out); }
+}
+@keyframes wc-line-in { from { background-size: 0% 2px; } to { background-size: 100% 2px; } }
+
+/* s28 (jury r4): phone filter rows fade at the right edge so it reads as scrollable; the end padding keeps the last chip clear */
+@media (max-width: 767px) {
+  .wc-rail { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+}
+
+/* 7 Dec r1 critic: no frame may show two people at once. The old model is taken off (top down) before the new one
+   is dressed from the feet up, so the stage is briefly empty, never a head of one look on the body of another. */
+@media (prefers-reduced-motion: no-preference) {
+  .wc-stage.moved .slide:not(.on) .model { animation: wc-undress .26s var(--ease-out) both; }
+  /* 7 Dec r3 critic: the empty pause read as a blank frame; the next look now starts the moment the last is off */
+  .wc-stage.moved .slide.on .model { animation-delay: .24s; }
+}
+@keyframes wc-undress { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+/* 7 Dec r1 critic: the "Set" pill sat on the shoes. It now lives in the empty top corner, as small glass, and steps
+   aside on the phone where the two pictures already explain themselves. */
+.wc-tile .lab { top: 12px; bottom: auto; left: 12px; padding: 5px 11px; font-size: .78rem; letter-spacing: .02em; background: color-mix(in srgb, var(--card) 78%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (max-width: 767px) { .wc-tile .lab { display: none; } }
+/* 7 Dec r1 critic: wardrobe actions on one row; remove is a round × (44 px hit area), not a second loose link */
+.wc-x { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); font-size: 1.15rem; line-height: 1; cursor: pointer; position: relative; transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease-out); }
+.wc-x::after { content: ""; position: absolute; inset: -5px; }
+.wc-x:hover, .wc-x:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .wc-x { transition: none; } .wc-x:hover { transform: none; } }
+.wc-set .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+@media (max-width: 640px) { .wc-demo { font-size: .56rem; padding: 3px 6px; left: 6px; top: 6px; letter-spacing: .06em; background: color-mix(in srgb, var(--card) 70%, transparent); backdrop-filter: blur(6px); } }
+/* 7 Dec r1 critic: the avatar's set list is an even grid to the column edge; titles keep to two lines */
+.wc-room-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.wc-room-looks .wc-room-look { width: 100%; height: 100%; align-content: start; }
+.wc-room-look .text-xs { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; line-height: 1.3; }
+/* 7 Dec r1 critic: the hard clip edge left loose descenders floating mid-reveal. The new page now rises behind a soft
+   linen edge (a gradient mask), so a half-shown line fades instead of being cut. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) {
+    -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 55%); mask-image: linear-gradient(to top, #000 45%, transparent 55%);
+    -webkit-mask-size: 100% 220%; mask-size: 100% 220%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: wc-vt-rise .85s var(--ease-out) .1s both;
+  }
+}
+@keyframes wc-vt-rise { from { -webkit-mask-position: 0 0%; mask-position: 0 0%; transform: translateY(28px); } to { -webkit-mask-position: 0 100%; mask-position: 0 100%; transform: none; } }
+
+/* 7 Dec round 2: on phones the remove button sits on the picture's corner, so a card's link and × never stack */
+@media (max-width: 767px) {
+  .wc-xcard { position: relative; }
+  .wc-xcard .wc-x { position: absolute; top: 6px; right: 6px; z-index: 3; width: 30px; height: 30px; font-size: 1rem;
+    background: color-mix(in srgb, var(--card) 78%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .wc-grid .wc-set .row { flex-direction: row; }
+  .wc-set .note { top: auto; bottom: 6px; }
+  /* 7 Dec r4 critic: on 3-across cards the NÜMUNƏ badge met the × at the top; the badge now sits at the bottom left */
+  .wc-xcard .wc-demo:not(.note) { top: auto; bottom: 6px; left: 6px; }
+}
+/* the section link that is also a 44 px hit target keeps its underline right under the text */
+.wc-sec-h .wc-link.wc-hit, .wc-sec-h .wc-link.wc-hit:hover { background-position: 0 calc(50% + .78em); }
+/* the prev/next hover shade is a soft glow centred on the side, not a band that starts dark at the stage's edge */
+@media (hover: hover) {
+  .wc-stage .zones .prev:hover { background: radial-gradient(70% 55% at 0 50%, color-mix(in srgb, var(--ink) 9%, transparent), transparent); }
+  .wc-stage .zones .next:hover { background: radial-gradient(70% 55% at 100% 50%, color-mix(in srgb, var(--ink) 9%, transparent), transparent); }
+}
+
+/* 7 Dec r3 critic: on phones the sticky avatar stage hid the headings that slid under it without a cue;
+   a short paper-coloured fade under the stage shows that the list runs on beneath it */
+@media (max-width: 899px) {
+  .wc-room-stage::after { content: ""; position: absolute; left: -12px; right: -12px; top: 100%; height: 22px; pointer-events: none;
+    background: linear-gradient(var(--paper), color-mix(in srgb, var(--paper) 0%, transparent)); }
+}
+
+/* ===== 7 Dec (owner: "where is the modern design, the animations?") ===== */
+/* signature: on every new set, its pieces lift off the flat-lay and glide onto the standing model, then the model is dressed */
+.wc-stage .slides { container-type: inline-size; }
+.wc-stage .fly { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.wc-stage .fly .pc { position: absolute; left: calc(var(--x0) * 1%); top: calc(var(--y0) * 1%); width: calc(var(--w) * 1%); translate: -50% -50%;
+  --dx: calc((var(--x1) - var(--x0)) * 1cqw); --dy: calc((var(--y1) - var(--y0)) * .8889cqw);
+  opacity: 0; animation: wc-fly 1.15s var(--ease-out) calc(.45s + var(--d)) both; will-change: transform, opacity; }
+.wc-stage .fly .pc img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 16px rgba(28, 24, 18, .22)); }
+@keyframes wc-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(.42); }
+  24% { opacity: 1; transform: translate(calc(var(--dx) * .22), calc(var(--dy) * .22 - 3.2cqw)) scale(calc((.42 + var(--sc)) / 2)) rotate(-2deg); }
+  70% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(var(--sc)) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(calc(var(--sc) * .94)); }
+}
+/* the model is dressed as the pieces arrive (not before) */
+.wc-stage.moved .slide.on:has(.fly) .model { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .wc-stage .fly { display: none; } }
+
+/* the standing model breathes a little more, so the stage is alive at rest */
+@keyframes wc-breathe { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.006, 1.016); } }
+.wc-stage .slide .model img, .wc-room-model img { animation-duration: 5.2s; }
+
+/* cards: lift with a soft shadow, the flat-lay settles in from a slight zoom while it wipes over the model */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wc-card .pic { transition: translate .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+  .wc-card:hover .pic { translate: 0 -4px; box-shadow: 0 18px 34px -18px rgba(28, 24, 18, .35); }
+  .wc-card .pic .f { scale: 1.06; transition: clip-path .7s var(--ease-out), scale 1.1s var(--ease-out); }
+  .wc-card:hover .pic .f { scale: 1; }
+  .wc-card .pic .m { transition: opacity .6s var(--ease-out), translate .7s var(--ease-out); }
+  .wc-card:hover .pic:has(.f.on) .m { translate: -6% 0; }
+}
+
+/* header: once the page moves, it tightens and turns to frosted glass (transform only, no height change) */
+.wc-head-in > * { transition: translate .45s var(--ease-out); }
+.wc-head { transition: translate .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+/* solid paper (no see-through): text scrolling underneath must never read through the header */
+html.wc-scrolled .wc-head { translate: 0 -8px; box-shadow: 0 10px 28px -20px rgba(28, 24, 18, .45); background: var(--paper); }
+html.wc-scrolled .wc-head-in > * { translate: 0 4px; }
+.wc-top-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 24px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wc-head, .wc-head-in > * { transition: none; } }
+
+/* press feedback: buttons and chips give a little under the finger */
+.wc-btn:active, .wc-chip:active, .wc-icon:active { transform: scale(.97); }
+/* the open phone menu is fixed to the screen: the header must not become its containing block */
+.wc-head:has(.wc-sheet) { translate: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* text scrolling under the header must never read through it (light and dark) */
+:root[data-theme="dark"].wc-scrolled .wc-head { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* 7 Dec r6: gentle motion when the system asks for less (Windows "animation effects" off). Nothing travels, scales
+   or blurs; hero changes, cards and page arrivals only fade, so the page still feels alive and nobody gets dizzy. */
+@keyframes wc-soft { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .wc-page.in { animation: wc-soft .35s ease both; }
+  .wc-stage.moved .slide.on .model, .wc-stage.moved .slide.on .flat { animation: wc-soft .6s ease both; }
+  .wc-stage.moved .slide.on .tag { animation: wc-soft .6s ease .1s both; }
+  .wc-card .pic .m, .wc-card .pic .f { transition: opacity .45s ease; }
+  .wc-today .pick .pc { transition: none; }
+}

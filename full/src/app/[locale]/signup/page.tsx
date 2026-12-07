@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { robots: { index: false } };
+
 import { notFound } from "next/navigation";
 import AuthForm from "@/components/AuthForm";
 import SignedInGate from "@/components/SignedInGate";

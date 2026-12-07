@@ -1,55 +1,52 @@
+import { preload } from "react-dom";
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AvatarSkeleton } from "@/components/Skeletons";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
-import { isUnlimitedUser } from "@/lib/admin";
-import { createClient } from "@/lib/supabase/server";
-import { ownAvatars } from "@/lib/wardrobe/pages";
-import AvatarStudio from "@/components/avatar/AvatarStudio";
-import { PROTOTYPE } from "@/lib/wardrobe/curated";
+import { getStore } from "@/i18n/store";
+import AvatarRoom, { type RoomModel } from "@/components/store/AvatarRoom";
+import { cardOf } from "@/components/store/LookCard";
+import { LIVE } from "@/lib/store/live";
+import { storeView } from "@/lib/store/view";
 
-async function Studio({ locale, previewRequested }: { locale: Locale; previewRequested: boolean }) {
-  const dict = getDictionary(locale);
-  const supabase = await createClient();
-  // Asked together: each trip to the database takes about 0.4 s.
-  const [{ data: auth }, avatars, { data: credits }] = await Promise.all([
-    supabase.auth.getUser(),
-    ownAvatars(supabase),
-    supabase.rpc("my_credit_balance"),
-  ]);
-  if (!auth.user) {
-    // Local layout check only, never active in production.
-    if (previewRequested && process.env.NODE_ENV === "development") {
-      return <AvatarStudio locale={locale} t={dict.avatar} w={dict.wardrobe} avatars={[]} credits={2} preview />;
-    }
-    redirect(`/${locale}/login`);
-  }
-  return (
-    <AvatarStudio
-      locale={locale}
-      t={dict.avatar}
-      w={dict.wardrobe}
-      avatars={avatars}
-      credits={isUnlimitedUser(auth.user) ? Infinity : (credits ?? 0)}
-      preview={false}
-    />
-  );
+export async function generateMetadata({ params }: PageProps<"/[locale]/avatar">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getStore(isLocale(locale) ? locale : "en");
+  return { title: t.x.avatar.title, alternates: { canonical: `/${locale}/avatar` } };
 }
 
-async function Gate({ params, searchParams }: PageProps<"/[locale]/avatar">) {
+// 6 Dec night: only the owner's two house models. Every set on the site now shows them, so the man (m1) wears all
+// men's sets and the woman (f2) all women's; the older f1/m2/m3 front pictures showed other people.
+const MODELS = ["f2", "m1"] as const;
+
+async function Room({ locale, sp }: { locale: Locale; sp: Promise<Record<string, string | string[] | undefined>> }) {
+  const q = await sp;
+  const { t, items, shops, looks } = await storeView(locale);
+  const models: RoomModel[] = MODELS.map((id) => ({
+    id,
+    who: (id.startsWith("m") ? "m" : "f") as RoomModel["who"],
+    img: `/assets/avatars/${id}-front.webp`,
+    looks: looks
+      .filter((l) => l.gender === (id.startsWith("m") ? "m" : "f"))
+      .map((l) => ({ id: l.id, img: l.img, title: cardOf(l, items, shops, t, locale).title, items: l.items, live: LIVE[l.id] })),
+  })).filter((m) => m.looks.length > 0); // a model whose sets were all taken off (6 Dec: m3) is not shown
+  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
+  const want = { items: one(q.items).split(/[+ ]/).filter(Boolean).slice(0, 8), look: one(q.look) || null };
+  return <AvatarRoom t={t} locale={locale} models={models} want={want} />;
+}
+
+/** Avatar room: ready models and the user's own avatars (kept on this device), dressed in looks made for them. */
+export default async function AvatarPage({ params, searchParams }: PageProps<"/[locale]/avatar">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  // Prototype: the two ready-made avatars live on the Wardrobe podium; making new ones is not offered yet.
-  if (PROTOTYPE) redirect(`/${locale}/wardrobe`);
-  const query = await searchParams;
-  return <Studio locale={locale} previewRequested={query.preview === "1"} />;
-}
-
-export default function AvatarPage(props: PageProps<"/[locale]/avatar">) {
+  preload(`/assets/avatars/${MODELS[0]}-front.webp`, { as: "image", fetchPriority: "high" }); // the room's first picture is its LCP
+  const t = getStore(locale);
   return (
-    <Suspense fallback={<AvatarSkeleton />}>
-      <Gate {...props} />
-    </Suspense>
+    <div className="wc-wrap grid gap-8 py-10">
+      <h1 className="wc-h2">{t.x.avatar.title}</h1>
+      <Suspense fallback={<p className="wc-muted">{t.common.loading}</p>}>
+        <Room locale={locale} sp={searchParams} />
+      </Suspense>
+    </div>
   );
 }

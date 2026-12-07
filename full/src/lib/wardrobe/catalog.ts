@@ -178,7 +178,7 @@ export const DEMO_ITEMS: WardrobeItem[] = [
   demo("woman-sundress", "dresses"),
   demo("woman-tee", "shirts-tops"),
   demo("woman-coat", "jackets-coats"),
-  demo("woman-knitdress", "dresses"),
+  // demo("woman-knitdress", "dresses"), // 7 Dec owner: the cream knit dress goes from everywhere
   demo("woman-jacket", "jackets-coats"),
   demo("woman-puffer", "jackets-coats"),
 ];

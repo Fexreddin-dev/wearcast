@@ -1,0 +1,2213 @@
+{
+  "demo": true,
+  "shops": [
+    {
+      "id": "sample-a",
+      "demo": true,
+      "name": "Kətan Studio",
+      "city": "Bakı",
+      "about": {
+        "az": "Kətan və pambıqdan sakin kişi geyimi: ofisdə də, axşam yeməyində də eyni rahatlıq.",
+        "en": "Quiet menswear in linen and cotton, as easy at the office as at dinner.",
+        "tr": "Keten ve pamuktan sakin erkek giyimi: ofiste de akşam yemeğinde de aynı rahatlık."
+      },
+      "delivery": {
+        "az": "Bakı daxili 1-2 gün · 5 ₼",
+        "en": "Within Baku 1-2 days · 5 ₼",
+        "tr": "Bakü içi 1-2 gün · 5 ₼"
+      }
+    },
+    {
+      "id": "sample-b",
+      "demo": true,
+      "name": "Ləçək Atelye",
+      "city": "Bakı",
+      "about": {
+        "az": "Yumşaq tonlarda qadın geyimi: gündəlik dəstlərdən bayram axşamına qədər.",
+        "en": "Womenswear in soft tones, from everyday sets to a night out.",
+        "tr": "Yumuşak tonlarda kadın giyimi: gündelik kombinlerden bayram akşamına kadar."
+      },
+      "delivery": {
+        "az": "Bakı daxili 1-2 gün · 5 ₼",
+        "en": "Within Baku 1-2 days · 5 ₼",
+        "tr": "Bakü içi 1-2 gün · 5 ₼"
+      }
+    }
+  ],
+  "looks": [
+    {
+      "id": "m2-15",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/m2-15.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-15.webp",
+      "items": [
+        "m_peacoat_navy",
+        "d-man-jeans",
+        "shoes-chelsea-brown"
+      ],
+      "why": {
+        "az": "Dənizçi paltosu cinslə gündəlik; qısa boyu hərəkəti rahat saxlayır.",
+        "en": "Pea coat with jeans for every day; the short length keeps you moving freely.",
+        "tr": "Denizci mont ve jean, her gün için; kısa boyu rahat hareket sağlar."
+      },
+      "rank": 0,
+      "setPrice": 369
+    },
+    {
+      "id": "f1-01",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work",
+        "travel"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/f1-01.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-01.webp",
+      "items": [
+        "d-woman-shirt",
+        "w_linen_trousers_white",
+        "shoes-sandal-tan"
+      ],
+      "why": {
+        "az": "Bütün ağ yay görünüşü: poplin və kətan, istidə ən təmiz və sərin.",
+        "en": "An all-white summer look: poplin and linen, the cleanest and coolest choice in the heat.",
+        "tr": "Bembeyaz yaz görünümü: poplin ve keten, sıcakta en temiz ve serin seçim."
+      },
+      "rank": 1
+    },
+    {
+      "id": "f1-02",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/f1-02.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-02.webp",
+      "items": [
+        "d-woman-tee",
+        "w_skirt_black",
+        "shoes-sandal-tan"
+      ],
+      "why": {
+        "az": "Atlaz ətək + futbolka + tan dəri səndəl, 2026-nın 'qəşəng, amma rahat' formulası.",
+        "en": "Satin skirt, tee and tan leather sandals: the 2026 formula for smart but easy.",
+        "tr": "Saten etek, tişört ve taba deri sandalet: 2026'nın 'şık ama rahat' formülü."
+      },
+      "rank": 2
+    },
+    {
+      "id": "f1-08",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work",
+        "casual"
+      ],
+      "band": "mild",
+      "temp": [
+        13,
+        19
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/f1-08.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-08.webp",
+      "items": [
+        "d-woman-blouse",
+        "w_jeans_dark",
+        "d-woman-blazer",
+        "shoes-loafer-black-f"
+      ],
+      "why": {
+        "az": "Qara pencək + ipək bluz + düz cins, 'trouser jeans' trendi, ofisdən axşama.",
+        "en": "Black blazer, silk blouse and straight jeans: the trouser-jeans trend, from office to evening.",
+        "tr": "Siyah ceket, ipek bluz ve düz jean: 'trouser jeans' trendi, ofisten akşama."
+      },
+      "rank": 3
+    },
+    {
+      "id": "f1-10",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/f1-10.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-10.webp",
+      "items": [
+        "d-woman-knitdress",
+        "shoes-flat-black"
+      ],
+      "why": {
+        "az": "Krem trikotaj don tək başına isti və zərif; bel kəməri ilə forma ver.",
+        "en": "A cream knit dress is warm and graceful on its own; a belt gives it shape.",
+        "tr": "Krem triko elbise tek başına sıcak ve zarif; kemerle forma sok."
+      },
+      "rank": 4
+    },
+    {
+      "id": "f1-11",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/f1-11.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-11.webp",
+      "items": [
+        "w_turtle_burgundy",
+        "w_trousers_choco",
+        "shoes-loafer-black-f"
+      ],
+      "why": {
+        "az": "Bordo + şokolad tonal, zəngin, payızlı, darıxdırıcı olmayan ofis.",
+        "en": "Burgundy and chocolate, tone on tone: rich, autumnal, an office look that is never dull.",
+        "tr": "Bordo ve çikolata ton sür ton: zengin, sonbahar havasında, sıkıcı olmayan ofis."
+      },
+      "rank": 5
+    },
+    {
+      "id": "f1-04",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/f1-04.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-04.webp",
+      "items": [
+        "d-woman-blouse",
+        "w_trousers_choco",
+        "shoes-white-f"
+      ],
+      "why": {
+        "az": "Fil sümüyü ipək + şokolad, sakit lüks, ofisdə yumşaq kontrast.",
+        "en": "Ivory silk with chocolate: quiet luxury, a soft contrast for the office.",
+        "tr": "Fildişi ipek ve çikolata: sessiz lüks, ofiste yumuşak kontrast."
+      },
+      "rank": 6,
+      "setPrice": 239
+    },
+    {
+      "id": "f2-02",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "travel"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/f2-02.webp",
+      "w": 580,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f2-02.webp",
+      "items": [
+        "d-woman-sundress",
+        "shoes-sandal-tan"
+      ],
+      "why": {
+        "az": "Adaçayı yaşılı pambıq don və tan səndəl: istidə sərin, tünd saçla yumşaq kontrast.",
+        "en": "A sage cotton dress with tan sandals: cool in the heat, a soft contrast with dark hair.",
+        "tr": "Adaçayı yeşili pamuklu elbise ve taba sandalet: sıcakta serin, koyu saçla yumuşak bir kontrast."
+      },
+      "rank": 7
+    },
+    {
+      "id": "f2-01",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual",
+        "wedding"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/f2-01.webp",
+      "w": 580,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f2-01.webp",
+      "items": [
+        "w_dress_polka",
+        "shoes-pump-nude"
+      ],
+      "why": {
+        "az": "Xallı çay donu vintaj ruhludur; tünd göy fonda bej tufli ayağı uzun göstərir.",
+        "en": "A polka-dot tea dress with a vintage spirit; nude shoes under navy lengthen the leg.",
+        "tr": "Puantiyeli çay elbisesi vintage ruhlu; lacivert altında bej ayakkabı bacağı uzun gösterir."
+      },
+      "rank": 8
+    },
+    {
+      "id": "f2-07",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual"
+      ],
+      "band": "mild",
+      "temp": [
+        13,
+        19
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/f2-07.webp",
+      "w": 580,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f2-07.webp",
+      "items": [
+        "w_sweater_green",
+        "d-woman-jeans",
+        "shoes-ankle-black"
+      ],
+      "why": {
+        "az": "Şüşə yaşılı sviter və açıq cins: sakit fonda bir güclü rəng, tünd saçla dərin görünür.",
+        "en": "A bottle-green sweater with light denim: one strong colour on a calm base, deep beside dark hair.",
+        "tr": "Şişe yeşili kazak ve açık kot: sakin bir zeminde tek güçlü renk, koyu saçla derin durur."
+      },
+      "rank": 9
+    },
+    {
+      "id": "f2-14",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/f2-14.webp",
+      "w": 580,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f2-14.webp",
+      "items": [
+        "d-woman-jacket",
+        "w_skirt_plaid",
+        "shoes-flat-black"
+      ],
+      "why": {
+        "az": "Dəvəyunu qısa palto + tartan ətək, preppy, vintaj qış.",
+        "en": "Short camel coat with a tartan skirt: preppy vintage winter.",
+        "tr": "Kısa deve tüyü mont ve ekose etek: preppy, vintage kış."
+      },
+      "rank": 10
+    },
+    {
+      "id": "f2-13",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/f2-13.webp",
+      "w": 580,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f2-13.webp",
+      "items": [
+        "w_coat_bottle",
+        "w_trousers_cream",
+        "shoes-ankle-black"
+      ],
+      "why": {
+        "az": "Şüşə yaşılı palto + krem şalvar, qışda rəngli və işıqlı.",
+        "en": "Bottle-green coat with cream trousers: colourful and bright in winter.",
+        "tr": "Şişe yeşili kaban ve krem pantolon: kışın renkli ve aydınlık."
+      },
+      "rank": 11
+    },
+    {
+      "id": "m3-05",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "work"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/m3-05.webp",
+      "w": 680,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m3-05.webp",
+      "items": [
+        "m_stripe_shirt",
+        "m_trousers_cream",
+        "shoes-derby-brown"
+      ],
+      "why": {
+        "az": "Zolaqlı köynək + krem şalvar, ilk iş müsahibəsi üçün yüngül və səliqəli.",
+        "en": "Striped shirt with cream trousers: light and neat for a first job interview.",
+        "tr": "Çizgili gömlek ve krem pantolon: ilk iş görüşmesi için hafif ve derli toplu."
+      },
+      "rank": 12
+    },
+    {
+      "id": "f1-14",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work",
+        "casual"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/f1-14.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-14.webp",
+      "items": [
+        "d-woman-coat",
+        "w_skirt_plaid",
+        "shoes-flat-black"
+      ],
+      "why": {
+        "az": "Dəvəyunu palto + qırmızı tartan, 2026-nın preppy trendi.",
+        "en": "Camel coat with red tartan: the preppy trend of 2026.",
+        "tr": "Deve tüyü kaban ve kırmızı ekose: 2026'nın preppy trendi."
+      },
+      "rank": 13
+    },
+    {
+      "id": "m3-06",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/m3-06.webp",
+      "w": 680,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m3-06.webp",
+      "items": [
+        "m_knit_polo_navy",
+        "d-man-chinos",
+        "shoes-white-m"
+      ],
+      "why": {
+        "az": "Tünd göy polo + bej, görüşə gedəndə sadə, amma diqqətli.",
+        "en": "Navy polo with beige: simple but considered for a date.",
+        "tr": "Lacivert polo ve bej: buluşmaya giderken sade ama özenli."
+      },
+      "rank": 14,
+      "setPrice": 209
+    },
+    {
+      "id": "m2-05",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/m2-05.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-05.webp",
+      "items": [
+        "m_stripe_shirt",
+        "m_jeans_black",
+        "shoes-white-m"
+      ],
+      "why": {
+        "az": "Zolaqlı köynək qara cinsə işıq verir; düyməsini yuxarıdan açıq saxla.",
+        "en": "A striped shirt lifts black jeans; leave the top button open.",
+        "tr": "Çizgili gömlek siyah jeani aydınlatır; üst düğmeyi açık bırak."
+      },
+      "rank": 15
+    },
+    {
+      "id": "m3-11",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "school"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/m3-11.webp",
+      "w": 680,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m3-11.webp",
+      "items": [
+        "d-man-sweater",
+        "m_cord_olive",
+        "shoes-suede-sand"
+      ],
+      "why": {
+        "az": "Boz sviter + zeytun velvet, dərsə rahat, teksturalı.",
+        "en": "Grey sweater with olive corduroy: comfortable and textured for class.",
+        "tr": "Gri kazak ve haki kadife: derse rahat ve dokulu."
+      },
+      "rank": 16
+    },
+    {
+      "id": "m2-02",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/m2-02.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-02.webp",
+      "items": [
+        "m_shirt_royal",
+        "m_linen_trousers_sand",
+        "shoes-white-m"
+      ],
+      "why": {
+        "az": "Royal mavi 2026-nın güclü rəngidir; qum rəngli kətan onu sakitləşdirir.",
+        "en": "Royal blue is a strong colour of 2026; sand linen calms it down.",
+        "tr": "Saks mavisi 2026'nın güçlü rengi; kum rengi keten onu yumuşatır."
+      },
+      "rank": 17
+    },
+    {
+      "id": "f3-01",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual",
+        "travel"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/f3-01.webp",
+      "w": 554,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f3-01.webp",
+      "items": [
+        "w_top_orange",
+        "w_linen_trousers_white",
+        "shoes-sandal-tan"
+      ],
+      "why": {
+        "az": "Narıncı SS26-nın enerjili rəngidir; tünd dəridə parlayır, ağ kətan sərinlik verir.",
+        "en": "Orange is the energetic colour of SS26; it glows on dark skin, white linen keeps it cool.",
+        "tr": "Turuncu SS26'nın enerjik rengi; koyu tende parlar, beyaz keten serinlik verir."
+      },
+      "rank": 18
+    },
+    {
+      "id": "m2-06",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/m2-06.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-06.webp",
+      "items": [
+        "d-man-tee",
+        "m_jeans_light",
+        "m_suede_tan",
+        "shoes-white-m"
+      ],
+      "why": {
+        "az": "Açıq cins + tan zamşa, 70-ci illər ruhu, axşam sərinliyində yüngül qat.",
+        "en": "Light denim with tan suede: a 70s feel, a light layer for cool evenings.",
+        "tr": "Açık jean ve taba süet: 70'ler ruhu, akşam serinliği için hafif kat."
+      },
+      "rank": 19
+    },
+    {
+      "id": "m3-01",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual",
+        "travel"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/m3-01.webp",
+      "w": 680,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m3-01.webp",
+      "items": [
+        "m_camp_shirt",
+        "m_shorts_navy",
+        "shoes-white-m"
+      ],
+      "why": {
+        "az": "Adaçayı köynək + tünd göy şort, dəniz kənarı, yüngül və gənc.",
+        "en": "Sage shirt with navy shorts: seaside, light and young.",
+        "tr": "Adaçayı gömlek ve lacivert şort: deniz kenarı, hafif ve genç."
+      },
+      "rank": 20
+    },
+    {
+      "id": "m2-12",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "work"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/m2-12.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-12.webp",
+      "items": [
+        "m_qzip_brown",
+        "d-man-trousers",
+        "shoes-derby-brown"
+      ],
+      "why": {
+        "az": "Şokolad + tünd göy, ofis üçün darıxdırıcı olmayan iki tünd ton.",
+        "en": "Chocolate and navy: two dark tones that keep the office from being dull.",
+        "tr": "Çikolata ve lacivert: ofisi sıkıcı olmaktan çıkaran iki koyu ton."
+      },
+      "rank": 21
+    },
+    {
+      "id": "m3-10",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/m3-10.webp",
+      "w": 680,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m3-10.webp",
+      "items": [
+        "m_cable_cream",
+        "d-man-trousers",
+        "shoes-chelsea-brown"
+      ],
+      "why": {
+        "az": "Krem hörmə sviter + tünd göy, qış kampusunun isti, işıqlı görünüşü.",
+        "en": "Cream cable sweater with navy: a warm, bright winter campus look.",
+        "tr": "Krem örgü kazak ve lacivert: kış kampüsünün sıcak, aydınlık görünümü."
+      },
+      "rank": 22
+    },
+    {
+      "id": "f3-05",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "casual",
+        "travel"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/f3-05.webp",
+      "w": 554,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f3-05.webp",
+      "items": [
+        "w_dress_butter",
+        "shoes-sandal-tan"
+      ],
+      "why": {
+        "az": "Sarı-yağ kətan don tünd dəridə işıq kimi görünür; istidə yüngül.",
+        "en": "A butter-yellow linen dress glows on dark skin; light in the heat.",
+        "tr": "Tereyağı sarısı keten elbise koyu tende ışık gibi; sıcakta hafif."
+      },
+      "rank": 23
+    },
+    {
+      "id": "f3-08",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "sport"
+      ],
+      "band": "mild",
+      "temp": [
+        13,
+        19
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/f3-08.webp",
+      "w": 554,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f3-08.webp",
+      "items": [
+        "w_sweat_cream",
+        "w_joggers_grey",
+        "shoes-white-f"
+      ],
+      "why": {
+        "az": "Krem + boz athleisure, idmandan kafeyə rahat.",
+        "en": "Cream and grey athleisure: comfortable from the gym to the café.",
+        "tr": "Krem ve gri athleisure: sporadan kafeye rahat."
+      },
+      "rank": 24
+    },
+    {
+      "id": "m2-13",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/m2-13.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-13.webp",
+      "items": [
+        "d-man-puffer",
+        "m_cord_olive",
+        "shoes-suede-sand"
+      ],
+      "why": {
+        "az": "Qara pufer qarda ən istidir; zeytun velvet onu sırf qara olmaqdan çıxarır.",
+        "en": "A black puffer is the warmest in snow; olive corduroy keeps it from being all black.",
+        "tr": "Siyah şişme mont karda en sıcağı; haki kadife onu simsiyah olmaktan kurtarır."
+      },
+      "rank": 25
+    },
+    {
+      "id": "f3-06",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "work",
+        "casual"
+      ],
+      "band": "warm",
+      "temp": [
+        20,
+        27
+      ],
+      "season": "spring",
+      "img": "/assets/demo/looks/f3-06.webp",
+      "w": 554,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f3-06.webp",
+      "items": [
+        "d-woman-tee",
+        "w_trousers_ochre",
+        "d-woman-blazer",
+        "shoes-white-f"
+      ],
+      "why": {
+        "az": "Qara pencək oxra şalvarı ciddiləşdirir; ağ futbolka sadəlik verir.",
+        "en": "A black blazer sharpens ochre trousers; a white tee keeps it simple.",
+        "tr": "Siyah ceket hardal pantolonu ciddileştirir; beyaz tişört sadelik katar."
+      },
+      "rank": 26,
+      "setPrice": 299
+    },
+    {
+      "id": "f1-15",
+      "demo": true,
+      "shop": "sample-b",
+      "gender": "f",
+      "occ": [
+        "sport",
+        "casual"
+      ],
+      "band": "cold",
+      "temp": [
+        -15,
+        5
+      ],
+      "season": "winter",
+      "img": "/assets/demo/looks/f1-15.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/f1-15.webp",
+      "items": [
+        "d-woman-puffer",
+        "w_joggers_grey",
+        "shoes-white-f"
+      ],
+      "why": {
+        "az": "Krem pufer + boz coqqer, qarlı gündə isti və rahat.",
+        "en": "Cream puffer with grey joggers: warm and comfortable on a snowy day.",
+        "tr": "Krem şişme mont ve gri jogger: karlı günde sıcak ve rahat."
+      },
+      "rank": 27
+    },
+    {
+      "id": "m2-11",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "cool",
+      "temp": [
+        6,
+        12
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/m2-11.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-11.webp",
+      "items": [
+        "m_cable_cream",
+        "m_jeans_light",
+        "shoes-chelsea-brown"
+      ],
+      "why": {
+        "az": "Krem hörmə sviter isti dəri tonunu işıqlandırır; açıq cins yumşaq kontrast.",
+        "en": "A cream cable sweater brightens warm skin; light denim adds a soft contrast.",
+        "tr": "Krem örgü kazak sıcak ten rengini aydınlatır; açık jean yumuşak kontrast."
+      },
+      "rank": 28
+    },
+    {
+      "id": "m1-01",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "work",
+        "travel"
+      ],
+      "band": "hot",
+      "temp": [
+        28,
+        45
+      ],
+      "season": "summer",
+      "img": "/assets/demo/looks/m1-01.webp",
+      "w": 633,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m1-01.webp",
+      "items": [
+        "m_linen_shirt_ecru",
+        "m_linen_trousers_sand",
+        "shoes-derby-brown"
+      ],
+      "why": {
+        "az": "Kətan nəfəs alır; ekru və qum eyni isti tonda, istidə təmiz və bahalı görünür.",
+        "en": "Linen breathes; ecru and sand share one warm tone, clean and expensive-looking in the heat.",
+        "tr": "Keten nefes alır; ekru ve kum aynı sıcak tonda, sıcakta temiz ve pahalı görünür."
+      },
+      "rank": 29
+    },
+    {
+      "id": "m2-09",
+      "demo": true,
+      "shop": "sample-a",
+      "gender": "m",
+      "occ": [
+        "casual"
+      ],
+      "band": "mild",
+      "temp": [
+        13,
+        19
+      ],
+      "season": "autumn",
+      "img": "/assets/demo/looks/m2-09.webp",
+      "w": 663,
+      "h": 2100,
+      "scene": "/assets/demo/scenes/m2-09.webp",
+      "items": [
+        "m_turtle_black",
+        "m_jeans_black",
+        "m_leather_brown",
+        "shoes-chelsea-brown"
+      ],
+      "why": {
+        "az": "Hamısı qara + qəhvəyi dəri, cəsarətli və sadə, dəri bu payızın əsas materialı.",
+        "en": "All black with brown leather: bold and simple, leather is the key material this autumn.",
+        "tr": "Tamamen siyah ve kahverengi deri: cesur ve sade, deri bu sonbaharın ana malzemesi."
+      },
+      "rank": 30
+    }
+  ],
+  "items": [
+    {
+      "id": "m_peacoat_navy",
+      "shop": "sample-a",
+      "kind": "outer",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd göy dənizçi paltosu",
+        "en": "Navy double-breasted peacoat",
+        "tr": "Lacivert kruvaze kaban"
+      },
+      "price": 189,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_peacoat_navy.webp",
+      "warmth": 5
+    },
+    {
+      "id": "d-man-jeans",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd cins",
+        "en": "Dark jeans",
+        "tr": "Koyu kot pantolon"
+      },
+      "price": 79,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/d-man-jeans.webp",
+      "warmth": 5
+    },
+    {
+      "id": "shoes-white-m",
+      "shop": "sample-a",
+      "kind": "shoes",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Ağ ked",
+        "en": "White sneakers",
+        "tr": "Beyaz spor ayakkabı"
+      },
+      "price": 89,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "img": "/assets/demo/items/shoes-white-m.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-shirt",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Ağ poplin köynək",
+        "en": "White poplin shirt",
+        "tr": "Beyaz poplin gömlek"
+      },
+      "price": 55,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-shirt.webp",
+      "warmth": 1
+    },
+    {
+      "id": "w_linen_trousers_white",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Ağ kətan enli şalvar",
+        "en": "White wide-leg linen trousers",
+        "tr": "Beyaz geniş paça keten pantolon"
+      },
+      "price": 75,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_linen_trousers_white.webp",
+      "warmth": 1
+    },
+    {
+      "id": "shoes-white-f",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Ağ ked",
+        "en": "White sneakers",
+        "tr": "Beyaz spor ayakkabı"
+      },
+      "price": 89,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-white-f.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-tee",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Ağ futbolka",
+        "en": "White tee",
+        "tr": "Beyaz tişört"
+      },
+      "price": 29,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-tee.webp",
+      "warmth": 1
+    },
+    {
+      "id": "w_skirt_black",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qara atlaz midi ətək",
+        "en": "Black satin midi skirt",
+        "tr": "Siyah saten midi etek"
+      },
+      "price": 69,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_skirt_black.webp",
+      "warmth": 1
+    },
+    {
+      "id": "d-woman-blouse",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Fil sümüyü ipək bluz",
+        "en": "Ivory silk blouse",
+        "tr": "Fildişi ipek bluz"
+      },
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-blouse.webp",
+      "warmth": 3
+    },
+    {
+      "id": "w_jeans_dark",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Tünd indigo düz cins",
+        "en": "Dark indigo straight jeans",
+        "tr": "Koyu indigo düz kot"
+      },
+      "price": 85,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_jeans_dark.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-blazer",
+      "shop": "sample-b",
+      "kind": "outer",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qara pencək",
+        "en": "Black blazer",
+        "tr": "Siyah blazer"
+      },
+      "price": 129,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-blazer.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-knitdress",
+      "shop": "sample-b",
+      "kind": "dress",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Toxunma don",
+        "en": "Knit dress",
+        "tr": "Triko elbise"
+      },
+      "price": 99,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-knitdress.webp",
+      "warmth": 4
+    },
+    {
+      "id": "w_turtle_burgundy",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Bordo balaboğaz",
+        "en": "Burgundy turtleneck",
+        "tr": "Bordo balıkçı yaka"
+      },
+      "price": 59,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_turtle_burgundy.webp",
+      "warmth": 4
+    },
+    {
+      "id": "w_trousers_choco",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Şokolad düz şalvar",
+        "en": "Chocolate straight trousers",
+        "tr": "Çikolata düz pantolon"
+      },
+      "price": 79,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_trousers_choco.webp",
+      "warmth": 4
+    },
+    {
+      "id": "d-woman-sundress",
+      "shop": "sample-b",
+      "kind": "dress",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Yay donu",
+        "en": "Sundress",
+        "tr": "Yazlık elbise"
+      },
+      "price": 79,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-sundress.webp",
+      "warmth": 1
+    },
+    {
+      "id": "w_dress_polka",
+      "shop": "sample-b",
+      "kind": "dress",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Tünd göy xallı çay donu",
+        "en": "Navy polka-dot tea dress",
+        "tr": "Lacivert puantiyeli elbise"
+      },
+      "price": 85,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_dress_polka.webp",
+      "warmth": 1
+    },
+    {
+      "id": "w_sweater_green",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Şüşə yaşılı qalın sviter",
+        "en": "Bottle-green chunky sweater",
+        "tr": "Şişe yeşili kalın kazak"
+      },
+      "price": 79,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_sweater_green.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-jeans",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Cins şalvar",
+        "en": "Jeans",
+        "tr": "Kot pantolon"
+      },
+      "price": 79,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/d-woman-jeans.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-woman-jacket",
+      "shop": "sample-b",
+      "kind": "outer",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Karamel rəngli palto",
+        "en": "Caramel coat",
+        "tr": "Karamel rengi kaban"
+      },
+      "price": 179,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-jacket.webp",
+      "warmth": 5
+    },
+    {
+      "id": "w_skirt_plaid",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qırmızı tartan büzməli midi ətək",
+        "en": "Red tartan pleated midi skirt",
+        "tr": "Kırmızı ekose pliseli midi etek"
+      },
+      "price": 75,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_skirt_plaid.webp",
+      "warmth": 5
+    },
+    {
+      "id": "w_coat_bottle",
+      "shop": "sample-b",
+      "kind": "outer",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Şüşə yaşılı palto",
+        "en": "Bottle-green wool coat",
+        "tr": "Şişe yeşili yün palto"
+      },
+      "price": 189,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_coat_bottle.webp",
+      "warmth": 5
+    },
+    {
+      "id": "w_trousers_cream",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Krem yun şalvar",
+        "en": "Cream wool trousers",
+        "tr": "Krem yün pantolon"
+      },
+      "price": 89,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_trousers_cream.webp",
+      "warmth": 5
+    },
+    {
+      "id": "m_stripe_shirt",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Göy-ağ zolaqlı köynək",
+        "en": "Blue and white striped shirt",
+        "tr": "Mavi-beyaz çizgili gömlek"
+      },
+      "price": 59,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_stripe_shirt.webp",
+      "warmth": 2
+    },
+    {
+      "id": "m_trousers_cream",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Krem yun şalvar",
+        "en": "Cream pleated wool trousers",
+        "tr": "Krem pileli yün pantolon"
+      },
+      "price": 89,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_trousers_cream.webp",
+      "warmth": 2
+    },
+    {
+      "id": "d-woman-coat",
+      "shop": "sample-b",
+      "kind": "outer",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Dəvəyunu yun palto",
+        "en": "Camel wool coat",
+        "tr": "Deve tüyü yün palto"
+      },
+      "price": 229,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-coat.webp",
+      "warmth": 5
+    },
+    {
+      "id": "m_knit_polo_navy",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd göy toxunma polo",
+        "en": "Navy knit polo",
+        "tr": "Lacivert örgü polo"
+      },
+      "price": 69,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_knit_polo_navy.webp",
+      "warmth": 2
+    },
+    {
+      "id": "d-man-chinos",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Bej çinos",
+        "en": "Beige chinos",
+        "tr": "Bej chino"
+      },
+      "price": 69,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/d-man-chinos.webp",
+      "warmth": 2
+    },
+    {
+      "id": "m_jeans_black",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qara cins",
+        "en": "Black jeans",
+        "tr": "Siyah kot"
+      },
+      "price": 79,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_jeans_black.webp",
+      "warmth": 2
+    },
+    {
+      "id": "d-man-sweater",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd boz merinos sviter",
+        "en": "Charcoal merino sweater",
+        "tr": "Koyu gri merino kazak"
+      },
+      "price": 89,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-man-sweater.webp",
+      "warmth": 4
+    },
+    {
+      "id": "m_cord_olive",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Zeytun velvet şalvar",
+        "en": "Olive corduroy trousers",
+        "tr": "Zeytin yeşili kadife pantolon"
+      },
+      "price": 79,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_cord_olive.webp",
+      "warmth": 4
+    },
+    {
+      "id": "m_shirt_royal",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Royal mavi köynək",
+        "en": "Royal blue shirt",
+        "tr": "Saks mavisi gömlek"
+      },
+      "price": 55,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_shirt_royal.webp",
+      "warmth": 1
+    },
+    {
+      "id": "m_linen_trousers_sand",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qum rəngli kətan şalvar",
+        "en": "Sand linen trousers",
+        "tr": "Kum rengi keten pantolon"
+      },
+      "price": 75,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_linen_trousers_sand.webp",
+      "warmth": 1
+    },
+    {
+      "id": "w_top_orange",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Narıncı kətan kofta",
+        "en": "Orange linen top",
+        "tr": "Turuncu keten bluz"
+      },
+      "price": 49,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_top_orange.webp",
+      "warmth": 1
+    },
+    {
+      "id": "d-man-tee",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Ağ futbolka",
+        "en": "White tee",
+        "tr": "Beyaz tişört"
+      },
+      "price": 29,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-man-tee.webp",
+      "warmth": 2
+    },
+    {
+      "id": "m_jeans_light",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Açıq cins",
+        "en": "Light jeans",
+        "tr": "Açık kot"
+      },
+      "price": 79,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_jeans_light.webp",
+      "warmth": 2
+    },
+    {
+      "id": "m_suede_tan",
+      "shop": "sample-a",
+      "kind": "outer",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tan zamşa gödəkçə",
+        "en": "Tan suede jacket",
+        "tr": "Taba süet ceket"
+      },
+      "price": 199,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_suede_tan.webp",
+      "warmth": 2
+    },
+    {
+      "id": "m_camp_shirt",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Adaçayı kətan qısaqol köynək",
+        "en": "Sage linen short-sleeve shirt",
+        "tr": "Adaçayı keten kısa kollu gömlek"
+      },
+      "price": 59,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_camp_shirt.webp",
+      "warmth": 1
+    },
+    {
+      "id": "m_shorts_navy",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd göy kətan şort",
+        "en": "Navy linen shorts",
+        "tr": "Lacivert keten şort"
+      },
+      "price": 45,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/m_shorts_navy.webp",
+      "warmth": 1
+    },
+    {
+      "id": "m_qzip_brown",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Şokolad yarımzəncirli sviter",
+        "en": "Chocolate quarter-zip sweater",
+        "tr": "Çikolata yarım fermuarlı kazak"
+      },
+      "price": 85,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_qzip_brown.webp",
+      "warmth": 4
+    },
+    {
+      "id": "d-man-trousers",
+      "shop": "sample-a",
+      "kind": "bottom",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd göy yun şalvar",
+        "en": "Navy wool trousers",
+        "tr": "Lacivert yün pantolon"
+      },
+      "price": 89,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "img": "/assets/demo/items/d-man-trousers.webp",
+      "warmth": 4
+    },
+    {
+      "id": "m_cable_cream",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Krem hörmə sviter",
+        "en": "Cream cable-knit sweater",
+        "tr": "Krem saç örgü kazak"
+      },
+      "price": 79,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_cable_cream.webp",
+      "warmth": 4
+    },
+    {
+      "id": "w_dress_butter",
+      "shop": "sample-b",
+      "kind": "dress",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Sarı-yağ kətan midi don",
+        "en": "Butter-yellow linen midi dress",
+        "tr": "Tereyağı sarısı keten midi elbise"
+      },
+      "price": 95,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_dress_butter.webp",
+      "warmth": 2
+    },
+    {
+      "id": "w_sweat_cream",
+      "shop": "sample-b",
+      "kind": "top",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Krem sviterşot",
+        "en": "Cream sweatshirt",
+        "tr": "Krem sweatshirt"
+      },
+      "price": 55,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/w_sweat_cream.webp",
+      "warmth": 3
+    },
+    {
+      "id": "w_joggers_grey",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Boz cogger",
+        "en": "Grey joggers",
+        "tr": "Gri jogger"
+      },
+      "price": 49,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_joggers_grey.webp",
+      "warmth": 3
+    },
+    {
+      "id": "d-man-puffer",
+      "shop": "sample-a",
+      "kind": "outer",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qara pufer",
+        "en": "Black puffer",
+        "tr": "Siyah şişme mont"
+      },
+      "price": 159,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-man-puffer.webp",
+      "warmth": 5
+    },
+    {
+      "id": "w_trousers_ochre",
+      "shop": "sample-b",
+      "kind": "bottom",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Oxra şalvar",
+        "en": "Ochre trousers",
+        "tr": "Hardal pantolon"
+      },
+      "price": 79,
+      "sizes": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "img": "/assets/demo/items/w_trousers_ochre.webp",
+      "warmth": 2
+    },
+    {
+      "id": "d-woman-puffer",
+      "shop": "sample-b",
+      "kind": "outer",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Krem pufer",
+        "en": "Cream puffer",
+        "tr": "Krem şişme mont"
+      },
+      "price": 149,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/d-woman-puffer.webp",
+      "warmth": 5
+    },
+    {
+      "id": "m_linen_shirt_ecru",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Ekru kətan köynək",
+        "en": "Ecru linen shirt",
+        "tr": "Ekru keten gömlek"
+      },
+      "price": 65,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_linen_shirt_ecru.webp",
+      "warmth": 1
+    },
+    {
+      "id": "m_turtle_black",
+      "shop": "sample-a",
+      "kind": "top",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qara balaboğaz",
+        "en": "Black turtleneck",
+        "tr": "Siyah balıkçı yaka"
+      },
+      "price": 49,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_turtle_black.webp",
+      "warmth": 3
+    },
+    {
+      "id": "m_leather_brown",
+      "shop": "sample-a",
+      "kind": "outer",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Tünd qəhvəyi dəri gödəkçə",
+        "en": "Dark brown leather jacket",
+        "tr": "Koyu kahve deri ceket"
+      },
+      "price": 249,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "img": "/assets/demo/items/m_leather_brown.webp",
+      "warmth": 3
+    },
+    {
+      "id": "shoes-chelsea-brown",
+      "shop": "sample-a",
+      "kind": "shoes",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qəhvəyi dəri çelsi botu",
+        "en": "Brown leather Chelsea boots",
+        "tr": "Kahverengi deri chelsea bot"
+      },
+      "price": 139,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "img": "/assets/demo/items/shoes-chelsea-brown.webp",
+      "warmth": 4
+    },
+    {
+      "id": "shoes-suede-sand",
+      "shop": "sample-a",
+      "kind": "shoes",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qum rəngli süet bağcıqlı bot",
+        "en": "Sand suede lace-up boots",
+        "tr": "Kum rengi süet bağcıklı bot"
+      },
+      "price": 129,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "img": "/assets/demo/items/shoes-suede-sand.webp",
+      "warmth": 4
+    },
+    {
+      "id": "shoes-derby-brown",
+      "shop": "sample-a",
+      "kind": "shoes",
+      "gender": "m",
+      "demo": true,
+      "name": {
+        "az": "Qəhvəyi dəri derbi",
+        "en": "Brown leather derby shoes",
+        "tr": "Kahverengi deri derby ayakkabı"
+      },
+      "price": 129,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "img": "/assets/demo/items/shoes-derby-brown.webp",
+      "warmth": 3
+    },
+    {
+      "id": "shoes-ankle-black",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qara dəri qısa bot",
+        "en": "Black leather ankle boots",
+        "tr": "Siyah deri bilek botu"
+      },
+      "price": 129,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-ankle-black.webp",
+      "warmth": 4
+    },
+    {
+      "id": "shoes-loafer-black-f",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qara dəri loafer, qızılı tokalı",
+        "en": "Black leather loafers with gold bit",
+        "tr": "Altın tokalı siyah deri loafer"
+      },
+      "price": 109,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-loafer-black-f.webp",
+      "warmth": 3
+    },
+    {
+      "id": "shoes-pump-nude",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Bej dəri dabanlı tufli",
+        "en": "Nude leather block-heel pumps",
+        "tr": "Ten rengi deri topuklu ayakkabı"
+      },
+      "price": 99,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-pump-nude.webp",
+      "warmth": 3
+    },
+    {
+      "id": "shoes-flat-black",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qara dəri balerina",
+        "en": "Black leather ballet flats",
+        "tr": "Siyah deri babet"
+      },
+      "price": 69,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-flat-black.webp",
+      "warmth": 2
+    },
+    {
+      "id": "shoes-sandal-tan",
+      "shop": "sample-b",
+      "kind": "shoes",
+      "gender": "f",
+      "demo": true,
+      "name": {
+        "az": "Qəhvəyi dəri yay səndəli",
+        "en": "Tan leather flat sandals",
+        "tr": "Taba deri düz sandalet"
+      },
+      "price": 59,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "img": "/assets/demo/items/shoes-sandal-tan.webp",
+      "warmth": 1
+    }
+  ]
+}

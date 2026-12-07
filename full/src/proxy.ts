@@ -2,6 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, isLocale } from "@/i18n/config";
 
+// the first level of pages under /[locale] (keep in step with src/app/[locale])
+const SECTIONS = new Set(["admin", "avatar", "cart", "for-shops", "legal", "login", "looks", "outfits", "saved", "shop-panel", "shops", "signup", "studio", "stylist", "wardrobe", "lost"]);
+
 function pickLocale(request: NextRequest) {
   const header = request.headers.get("accept-language") ?? "";
   for (const part of header.split(",")) {
@@ -20,6 +23,22 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = `/${pickLocale(request)}${pathname === "/" ? "" : pathname}`;
     return NextResponse.redirect(url);
+  }
+
+  // 7 Dec: an address with no page answers 404 with the branded page as real server HTML (Next docs: check in the proxy,
+  // rewrite to a not-found route). Deeper misses inside a known section still use notFound().
+  const second = pathname.split("/")[2] ?? "";
+  if (isLocale(first) && second && !SECTIONS.has(second)) {
+    // a rewrite keeps status 200 here, so the page is fetched and handed on with 404 (only ever for unknown addresses)
+    const url = request.nextUrl.clone();
+    url.pathname = `/${first}/lost`;
+    url.search = "";
+    try {
+      const r = await fetch(url, { headers: { "accept-language": request.headers.get("accept-language") ?? "", accept: "text/html" } });
+      return new NextResponse(r.body, { status: 404, headers: { "content-type": r.headers.get("content-type") ?? "text/html; charset=utf-8", "cache-control": "no-store" } });
+    } catch {
+      return NextResponse.rewrite(url, { status: 404 });
+    }
   }
 
   // Keep the Supabase session fresh. getClaims checks the token locally against the project's public
@@ -44,5 +63,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|assets/|.*\\.(?:svg|png|jpg|jpeg|webp|gif|ico|mp4|webm)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|assets/|.*\\.(?:svg|png|jpg|jpeg|webp|gif|ico|mp4|webm)$).*)"],
 };

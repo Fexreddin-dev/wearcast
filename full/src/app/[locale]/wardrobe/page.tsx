@@ -1,96 +1,37 @@
-import { Suspense } from "react";
-import { WardrobeSkeleton } from "@/components/Skeletons";
-import { notFound, redirect } from "next/navigation";
-import { isLocale, type Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
-import { isUnlimitedUser } from "@/lib/admin";
-import { createClient } from "@/lib/supabase/server";
-import { WARDROBE_LIMITS } from "@/lib/wardrobe/catalog";
-import { ownAvatars, ownItems } from "@/lib/wardrobe/pages";
-import WardrobeStudio, { type StudioData } from "@/components/wardrobe/WardrobeStudio";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { getStore } from "@/i18n/store";
+import { preload } from "react-dom";
+import WardrobeView from "@/components/store/WardrobeView";
+import { sceneSet } from "@/lib/store/img";
 
-// Local layout check only: lets the screen be inspected without an account. Never active in production.
-const PREVIEW: StudioData = {
-  owner: "preview",
-  items: [],
-  avatars: [],
-  limit: 8,
-  credits: 2,
-  city: "Baku",
-  worn: {},
-  wornAvatar: null,
-  preview: true,
-  sets: [],
-  weather: {
-    city: "Baku",
-    morning: { temp: 11, wind: 5, rain: 10, sky: "Clouds" },
-    afternoon: { temp: 15, wind: 7, rain: 20, sky: "Clear" },
-    evening: { temp: 10, wind: 4, rain: 40, sky: "Rain" },
-  },
+const WD: Record<string, string> = {
+  az: "Öz paltarlarını şəkli ilə əlavə et, onlardan dəst qur və hava ilə uyğun olanı seç. Hamısı yalnız sənin cihazında qalır.",
+  en: "Add your own clothes with a photo, build looks from them and pick the one that suits the weather. Everything stays on your device.",
+  tr: "Kendi kıyafetlerini fotoğrafıyla ekle, onlardan kombin kur ve havaya uygun olanı seç. Hepsi yalnızca cihazında kalır.",
 };
 
-type Start = { outfit?: string; avatar?: string };
-
-async function Studio({ locale, previewRequested, start }: { locale: Locale; previewRequested: boolean; start: Start }) {
-  const dict = getDictionary(locale);
-  const supabase = await createClient();
-  // Everything is asked at once: each trip to the database takes about 0.4 s, so waiting for the
-  // user first and the data afterwards doubled the time. Without a session the row-level rules
-  // simply return nothing, and the visitor is sent to sign in below.
-  const [{ data: auth }, items, { data: sub }, { data: credits }, { data: profile }, avatars, { data: outfit }, { data: saved }] = await Promise.all([
-    supabase.auth.getUser(),
-    ownItems(supabase),
-    supabase.from("subscriptions").select("plan, wardrobe_extra_slots").maybeSingle(),
-    supabase.rpc("my_credit_balance"),
-    supabase.from("profiles").select("city").maybeSingle(),
-    ownAvatars(supabase),
-    start.outfit && /^[0-9a-f-]{36}$/i.test(start.outfit)
-      ? supabase.from("outfits").select("refs, avatar").eq("id", start.outfit).maybeSingle()
-      : Promise.resolve({ data: null }),
-    supabase.from("outfits").select("id, refs, avatar, name").order("created_at", { ascending: false }).limit(60),
-  ]);
-
-  if (!auth.user) {
-    if (previewRequested && process.env.NODE_ENV === "development") {
-      return <WardrobeStudio locale={locale} t={dict.wardrobe} p={dict.proto} data={PREVIEW} />;
-    }
-    redirect(`/${locale}/login`);
-  }
-
-  return (
-    <WardrobeStudio
-      locale={locale}
-      t={dict.wardrobe}
-      p={dict.proto}
-      data={{
-        sets: (saved ?? []).map((o) => ({ id: o.id as string, refs: o.refs as string[], avatar: (o.avatar as string | null) ?? null, name: (o.name as string | null) ?? null })),
-        owner: auth.user.id,
-        items,
-        avatars,
-        start: outfit ? { avatar: (outfit.avatar as string | null) ?? null, refs: outfit.refs as string[] } : start.avatar ? { avatar: start.avatar, refs: [] } : null,
-        limit: isUnlimitedUser(auth.user) ? Infinity : (WARDROBE_LIMITS[sub?.plan ?? "free"] ?? 8) + (sub?.wardrobe_extra_slots ?? 0),
-        credits: credits ?? 0,
-        city: profile?.city || "Baku",
-        worn: (auth.user.user_metadata?.worn as Record<string, string[]>) ?? {},
-        wornAvatar: (auth.user.user_metadata?.wornAvatar as string) ?? null,
-        preview: false,
-      }}
-    />
-  );
+export async function generateMetadata({ params }: PageProps<"/[locale]/wardrobe">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getStore(isLocale(locale) ? locale : "en");
+  return { title: t.wardrobe.title, description: WD[locale] ?? t.home.wardrobeS, alternates: { canonical: `/${locale}/wardrobe` } };
 }
 
-async function Gate({ params, searchParams }: PageProps<"/[locale]/wardrobe">) {
+/** My wardrobe: own clothes and looks (kept on this device), weather advice, looks made from the clothes. */
+export default async function WardrobePage({ params }: PageProps<"/[locale]/wardrobe">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const query = await searchParams;
-  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
-  return <Studio locale={locale} previewRequested={query.preview === "1"} start={{ outfit: one(query.outfit), avatar: one(query.avatar) }} />;
-}
-
-export default function WardrobePage(props: PageProps<"/[locale]/wardrobe">) {
+  const t = getStore(locale);
+  // the first demo set's photo is the largest thing on a first visit: ask for it before the page's script runs
+  const first = "/assets/demo/scenes/f2-02.webp";
+  preload(first, { as: "image", fetchPriority: "high", imageSrcSet: sceneSet(first).srcSet, imageSizes: "(max-width: 767px) 31vw, 25vw" });
   return (
-    <Suspense fallback={<WardrobeSkeleton />}>
-      <Gate {...props} />
-    </Suspense>
+    <div className="wc-wrap grid gap-8 py-10">
+      <div className="grid gap-2">
+        <h1 className="wc-h2">{t.wardrobe.title}</h1>
+      </div>
+      <WardrobeView t={t} locale={locale} />
+    </div>
   );
 }

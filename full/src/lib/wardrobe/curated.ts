@@ -56,7 +56,11 @@ const texts = TEXTS as Record<string, { note: Text3; why: CuratedLook["why"] }>;
 
 // Only looks that were dressed, checked and approved are listed in curated-texts.json.
 export const CURATED: CuratedLook[] = PLANS.map((p) => ({ ...p, id: `${p.avatar}-${p.n}`, image: `/assets/looks/${p.avatar}-${p.n}.webp`, shoe: { name: SHOE_NAMES[p.shoes], image: `/assets/looks/shoes/${p.shoes}.webp` }, ...(texts[`${p.avatar}-${p.n}`] ?? { note: null!, why: null! }) }));
-export const APPROVED = () => CURATED.filter((c) => c.note);
+// 6 Dec night: faces with flaws are taken off the site (the files stay on disk): f1-1, f1-2
+// 7 Dec owner: the cream knit dress goes from everywhere (f1-8)
+// and m1-1: white fringe at the shoulder and neck
+const HIDDEN_LOOKS = new Set(["f1-1", "f1-2", "f1-8", "m1-1"]);
+export const APPROVED = () => CURATED.filter((c) => c.note && !HIDDEN_LOOKS.has(c.id));
 
 // The looks for this avatar, the best match for today's real weather first (the coldest and the warmest part
 // of the day against each look's range). Before the weather is known, the looks keep their order.
